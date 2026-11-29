@@ -130,9 +130,59 @@ static BOOL TOREConsume(NSString *event) { // 0x329cc
             return TOREPresentationOriginal_21370(operation, identifier);
         });
 }
+@protocol TOREIslandCollapseElement <TOREIslandOriginalElementSelectors>
+- (BOOL)isResident;
+- (BOOL)isResidentLayout;
+- (long long)layoutMode;
+- (NSString *)residentKey;
+- (UIView *)leadingView;
+@end
+
+// A manager entry alone does not prove this controller is closing our card.
+// Bind cleanup to the visible NI content in this aperture's primary container.
+static id<TOREIslandCollapseElement> TORETransientCardInPrimaryContainer(id controller) {
+    if (![NSThread isMainThread]) return nil;
+    SEL primary = NSSelectorFromString(@"_primaryContainerView");
+    if (![controller respondsToSelector:primary]) return nil;
+    id container = ((id (*)(id, SEL))objc_msgSend)(controller, primary);
+    if (![container isKindOfClass:UIView.class]) return nil;
+    TOREIslandManagerState *manager = [TOREIslandManagerState sharedManager];
+    id<TOREIslandCollapseElement> element = (id)manager.currentElement;
+    Class islandClass = (__bridge Class)(void *)&TOREOriginalNIIslandElementSymbol;
+    if (![element isKindOfClass:islandClass] || [element isResident] ||
+        [element isResidentLayout] || [element diagnosticResidentLayoutManuallyExpanded] ||
+        [element layoutMode] != 3) return nil;
+    NSString *group = [element residentGroupIdentifier];
+    if (!group.length || manager.activeElementsByIdentifier[group] != element ||
+        manager.persistentElementsByIdentifier[group]) return nil;
+    UIView *view = [element leadingView];
+    if (![view isKindOfClass:UIView.class] || ![view isDescendantOfView:container]) return nil;
+    while (view) {
+        if (view.hidden || view.alpha <= 0.0) return nil;
+        if (view == container) return element;
+        view = view.superview;
+    }
+    return nil;
+}
+
 static BOOL TOREHookCollapse(id self, SEL cmd) { // 0x2f9a8
     if (TOREConsume(@"_collapseExpandedElementIfPossible")) return YES;
-    return TOREOrigCollapse(self, cmd);
+    TOREIslandManagerState *manager = [TOREIslandManagerState sharedManager];
+    id<TOREIslandCollapseElement> element = TORETransientCardInPrimaryContainer(self);
+    NSString *group = [element residentGroupIdentifier];
+    id assertion = group.length ? manager.activeAssertionsByIdentifier[group] : nil;
+    BOOL collapsed = TOREOrigCollapse(self, cmd);
+    // Native collapse only changes aperture presentation. It does not release
+    // our registration assertion; otherwise the same message survives until
+    // the transient timer. Preserve the native BOOL and never close a newer card.
+    if (collapsed && element && assertion &&
+        manager.activeElementsByIdentifier[group] == element &&
+        manager.activeAssertionsByIdentifier[group] == assertion &&
+        TOREPresentationOriginal_21370(@"interaction.notification",
+                                      [element residentKey] ?: @"element")) {
+        [manager invalidateElement:element reason:@"ordinary notification card closed"];
+    }
+    return collapsed;
 }
 static BOOL TOREHookTap(id self, SEL cmd, id action) { // 0x2fa0c
     if (TOREConsume(@"_handleContainerTapAction")) return YES;

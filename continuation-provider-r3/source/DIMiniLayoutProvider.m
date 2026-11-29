@@ -39,6 +39,7 @@
         self.normalViewProvider=[[NIViewProvider alloc] initWithView:normal];
         CGSize size=[_notificationView intrinsicContentSize];
         _notificationView.frame=(CGRect){CGPointZero,size};
+        [_notificationView ni_prepareForPresentation];
         self.runtimeLeadingView=[[NIRuntimeLeadingView alloc] initWithIcon:icon];
         self.runtimeTrailingView=[NIRuntimeTrailingView new];
         self.runtimeMinimalView=[[UIImageView alloc] initWithImage:TOREProviderRuntimeIcon(icon)];
@@ -170,11 +171,24 @@
         return;
     }
     UIView *view=self.notificationView ?: self.nativeLeadingView;
-    UIView *container=self.layoutContainer ?: view.superview;
+    UIView *container=view.superview;
     if (!view || !container) return;
-    if (self.notificationViewConstraints.count && self.layoutContainer==container) return;
-    [NSLayoutConstraint deactivateConstraints:self.notificationViewConstraints ?: @[]];
+    // The host callback may already have overwritten layoutContainer. Check the
+    // actual active constraint endpoints, including same-host remove/re-add.
+    NSArray<NSLayoutConstraint *> *old=self.notificationViewConstraints;
+    BOOL valid=old.count==4 && self.layoutContainer==container;
+    for (NSLayoutConstraint *constraint in old) {
+        if (!constraint.active || constraint.firstItem!=view || constraint.secondItem!=container) {
+            valid=NO;
+            break;
+        }
+    }
+    if (valid) return;
+    [NSLayoutConstraint deactivateConstraints:old ?: @[]];
     self.notificationViewConstraints=nil;
+    self.layoutContainer=container;
+    self.layoutConstraintsInstalled=YES;
+    view.translatesAutoresizingMaskIntoConstraints=NO;
     CGFloat vertical=self.style==1 ? 6.0 : 5.0;
     CGFloat horizontal=self.style==2 ? 10.0 : 15.0;
     self.notificationViewConstraints=@[

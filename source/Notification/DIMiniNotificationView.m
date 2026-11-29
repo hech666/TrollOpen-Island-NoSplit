@@ -9,8 +9,17 @@
 // Integrator may share the parent's recovered diagnostics; do not replace with no-ops.
 #import "TOREIslandDiagnostics.h"
 
-// Static source reconstruction, including the separately verified interaction methods.
-// This view class is not a complete System Aperture integration or runnable tweak.
+// Only prepare this notification's owned subtree, never a system window or
+// capture surface. Do not flush the process-wide Core Animation transaction.
+static void NIPrepareNotificationLayerTree(UIView *view) {
+    // Images already have their layer contents; force only owned text leaves.
+    if ([view isKindOfClass:UILabel.class]) {
+        [view setNeedsDisplay];
+        [view.layer displayIfNeeded];
+    }
+    for (UIView *child in view.subviews) NIPrepareNotificationLayerTree(child);
+}
+
 @implementation NINotificationView
 @dynamic residentLayout;
 
@@ -66,6 +75,27 @@
         [self installInteractionRecognizers]; // original call; intentionally no guessed body here
     }
     return self;
+}
+
+// Pre-layout at the provider's real intrinsic size, before registerElement: can
+// animate the aperture shell. Labels must not wait for the delayed marquee to
+// cause their first display. This does not disable or detect screen recording.
+- (void)ni_prepareForPresentation {
+    if (_niPreparingPresentation || [self isResidentLayout] || CGRectIsEmpty(self.bounds)) return;
+    _niPreparingPresentation = YES;
+    [UIView performWithoutAnimation:^{
+        [CATransaction begin];
+        [CATransaction setDisableActions:YES];
+        [self setNeedsLayout];
+        [self layoutIfNeeded];
+        NIPrepareNotificationLayerTree(self);
+        [CATransaction commit];
+    }];
+    _niPreparingPresentation = NO;
+}
+- (void)didMoveToWindow {
+    [super didMoveToWindow];
+    if (self.window) [self ni_prepareForPresentation];
 }
 
 // 0x151c0..0x1521c. Unknown styles differ from init dispatch: default size is standard.
@@ -256,7 +286,7 @@
 // animation block 0x1794c..0x1796c; 1796c/17978 are weak capture copy/dispose.
 - (void)layoutSubviews {
     [super layoutSubviews];
-    if (!_didLogFirstLayout && CGRectGetWidth(self.bounds) > 1.0 && CGRectGetHeight(self.bounds) > 1.0) {
+    if (!_didLogFirstLayout && self.window && CGRectGetWidth(self.bounds) > 1.0 && CGRectGetHeight(self.bounds) > 1.0) {
         _didLogFirstLayout = YES;
         NSLog(@"[NotificationIsland] notification view laid out: %@ bounds=%@ window=%@",
               self.accessibilityIdentifier, NSStringFromCGRect(self.bounds), self.window);
@@ -269,7 +299,8 @@
     // The original sends these getters even though their results are unused here.
     (void)[_scrollView contentSize];
     (void)CGRectGetWidth(_scrollView.bounds);
-    if (_scrollAnimationStarted) return;
+    // Offscreen first-frame preparation must not start a visible animation.
+    if (!self.window || [self isResidentLayout] || _scrollAnimationStarted) return;
     _scrollView.contentOffset = CGPointZero;
     if (_scrollAnimationStarted || _scrollAnimationPending || !(CGRectGetWidth(_scrollView.bounds) > 0.0)) return;
     _scrollAnimationPending = YES;
@@ -278,6 +309,7 @@
         NINotificationView *view = weakSelf;
         if (!view || !view->_scrollView || !view->_scrollLabel) return;
         view->_scrollAnimationPending = NO;
+        if (!view.window || [view isResidentLayout]) return;
         CGFloat h = fmax(CGRectGetHeight(view->_scrollView.bounds), 15.0);
         CGSize s = [view->_scrollLabel sizeThatFits:CGSizeMake(DBL_MAX, h)];
         view->_scrollLabel.frame = CGRectMake(0.0, 0.0, ceil(s.width) + 1.0, h);

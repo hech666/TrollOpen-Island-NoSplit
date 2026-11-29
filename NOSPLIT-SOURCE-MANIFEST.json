@@ -78,8 +78,8 @@
     "continuation-lyrics-r5/source/TOREIslandNativeLyrics.m": "4206b77bbd05ccafad0250e6d25a7585b9da2f2bef15c5d36b4a2f282127c9c5"
   },
   "output_sha256": {
-    "source/Notification/DIMiniNotificationView.h": "fff8d67bd7dd85e776f2b7a9dbc113920e79080d08f0304b61ba9e8fa7d8d567",
-    "source/Notification/DIMiniNotificationView.m": "35dc4878e018fd1cbde0c50d409893664a6d2940868bb3f32515eeb576477423",
+    "source/Notification/DIMiniNotificationView.h": "289bc11948280978d207098f63ebc068947e0d3d578e7da8cf6490f7438fa033",
+    "source/Notification/DIMiniNotificationView.m": "8ecc56bfca8f45de5e13b8d7e6a6c4b80164454ee87ffaa6a452d30e16951b44",
     "source/Notification/DIMiniViewProvider.h": "676cc011bc4e760bf46480a3922e95da7fd6ef65980b71ba3464697e060cbc33",
     "source/Notification/DIMiniViewProvider.m": "cbbef596d5c6ecabd8247ec6c6474c1cc626123e2dc7a505b2b53a0813a7e84e",
     "source/Notification/TOREIslandDiagnostics.h": "ce28121d6f3c4ce8f52bb179c47c21356992e64fb1ed1f2afec4d9bddfe46ee6",
@@ -111,7 +111,7 @@
     "source/Preferences/TOREMenuPickerCell.m": "ca54a5babb16968d6f9baf75477db9d512d4d76530be84ca928b8f62463e501e",
     "source/Preferences/TOREPrefsStyle.m": "07bf6684bab80d1a0d8998708bdd695a3fabf6a8692d453bb70d05070f79efa9",
     "continuation-provider-r3/source/DIMiniLayoutProvider.h": "636fe898b8b331cf8c499cb140caafaeea669a887531789ccb44317dca44ca30",
-    "continuation-provider-r3/source/DIMiniLayoutProvider.m": "551c6d6dc41ec57f07f1a623a2fbfc5113df275cbaac0c5e231c9f28d20b18be",
+    "continuation-provider-r3/source/DIMiniLayoutProvider.m": "faab9769f0d23886e84527a888f385a2486bcc04b4c5624b6f1d96f1b2e2d477",
     "continuation-provider-r3/source/DIMiniRuntimeViews.h": "70c5495071ddb2a2a20132cda966c706c10d3a4eea1aef9b8fe2b70826f58816",
     "continuation-provider-r3/source/DIMiniRuntimeViews.m": "83d8ee5450915fa9148d8cf38d0e4d8386759b3e5ce15ad03ab6bab542a1c54a",
     "continuation-element-r3/source/DIMiniElement.h": "77e526da05e345afd58e173f2081f944d4e18fa7dbb9421f464be8397c7bc9a1",
@@ -146,7 +146,7 @@
     "continuation-support-r4/source/TOREIslandRemainingSupport.h": "c8cf3184ccfb4ec6ad162560dffc7bde8835acdabd73c2b757ead8e0792f8537",
     "continuation-support-r4/source/TOREIslandRemainingSupport.m": "fae63ad202d48abeebc4bd406c951b6bced94290b5dcd99234b17da0c4f92c75",
     "continuation-hooks-r4/source/TOREIslandNotificationHooks.h": "2e0a8096fa4536526b68ee03f71b426b7eb74a2ee8f77bc1cc65c997dfa41ddd",
-    "continuation-hooks-r4/source/TOREIslandNotificationHooks.m": "caba2b770ace5cb654cf96cbe270dcd139e0c13d4d8f40c6196edee0998ff861",
+    "continuation-hooks-r4/source/TOREIslandNotificationHooks.m": "b0c64385c4193f92452dea411b655b2eb2a21382436efcb2665feae94e6fd257",
     "continuation-hooks-r4/source/TOREIslandOriginalOrientation.h": "f79fc1dc991a930772e9ba549a6c2de4a3f9dc2b7b1742fb7e063fb2a5391d46",
     "continuation-hooks-r4/source/TOREIslandOriginalOrientation.m": "fc8f577c5de9eb2175b1b94680035a739e357dc3271c45341ac702d1e07725f0",
     "r4-integration/source/TOREIslandR4Bindings.m": "ab36c2d03cba83215f3ec2128be203b6fc261bf3e0205d5685f893944f54f477",
@@ -200,7 +200,7 @@
     "Makefile": "2b721a0406919b981570fb3f00ab7a25a274cfa2ddbc7ffdec320e7877942895",
     "TrollOpenIslandNoSplitBuild.mk": "8ec36447a3eb1731b1e8b5e5ccc911bf7d37f4013e253b9b5574152b0638fc9d",
     "Prefs/Makefile": "9a0f91b0173a2a3799340be67c00f636f8348130dfba9f1493b882ce220a8fb4",
-    "build.sh": "28c8cea971bf1509247e68f40d0f548f33b0226b104cf8b939418d5f101b80a3",
+    "build.sh": "43ceb5cefa009472ce50a9f26a1f13f2ee3149eb3fae0730789bcb57af65fc9f",
     "NotificationIsland.plist": "e7dc57a8e03d8bfbdcc532669806e91849452e5974645aad9dffde2d6e2a90d5",
     ".github/workflows/build.yml": "9d955b0644a1db827628f78d1ddaa8ff584efd5539a17a92ae8c2fbe474ca6e5",
     "scripts/audit_source.py": "0493990a68585580cd2b471012909cf3ade85cce8fe740e6999326c791b3054a",
@@ -215,7 +215,7 @@
     "README.md": "016672d5f89037c4621a1400accbfd0b89679189970e60b82a24381a695a25f8"
   },
   "verification_artifacts_sha256": {
-    "SOURCE-AUDIT.json": "30aedad48a9cb43434421c9f2474f658339ffae0c8be344947dfa12163bc2e09"
+    "SOURCE-AUDIT.json": "46db517aece377f1405143b24a34c2a9763ca8eee71f48b435330ce6208b5da6"
   },
   "package_identity": {
     "package_id": "com.local.trollopenisland.notificationisland",

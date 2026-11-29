@@ -1,6 +1,6 @@
 #import <UIKit/UIKit.h>
 
-// Original metadata names, order and scalar types; no invented layout state.
+// Recovered metadata storage is preserved below; NI-only repair state is marked.
 @interface NINotificationView : UIView <UIGestureRecognizerDelegate> {
 @protected
     long long _style;
@@ -20,6 +20,7 @@
     UIPanGestureRecognizer *_panGestureRecognizer;
     BOOL _gestureActionDelivered;
     BOOL _residentLayout;
+    BOOL _niPreparingPresentation; // Standalone first-frame reentrancy guard.
 }
 // Explicit spelling of the actually implemented getter selector.
 @property (readonly, nonatomic, getter=isResidentLayout) BOOL residentLayout;
@@ -29,6 +30,8 @@
 - (void)updateResidentCount:(long long)count;
 - (void)updateIcon:(id)icon;
 - (void)resetMessageScrollToStart;
+// Standalone display fix: prepare owned content before aperture registration.
+- (void)ni_prepareForPresentation;
 - (void)setResidentLayout:(BOOL)layout count:(long long)count animated:(BOOL)animated;
 - (void)installInteractionRecognizers;
 - (void)deliverInteraction:(long long)interaction;
