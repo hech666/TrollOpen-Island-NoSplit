@@ -1,0 +1,7 @@
+.theos/
+.theos-toolchain/
+packages/
+*.o
+*.d
+.DS_Store
+__pycache__/

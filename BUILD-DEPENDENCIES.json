@@ -1,0 +1,22 @@
+{
+  "owner": "hech666",
+  "matching_repositories": [],
+  "theos": {
+    "repository": "roothide/theos",
+    "commit": "958fea4f779943505b15b93c88bb4db8d97b346d"
+  },
+  "sdks": {
+    "repository": "theos/sdks",
+    "commit": "0222fd5413cf4b9af096f37b4621afa2688572f7"
+  },
+  "actions": {
+    "actions/checkout": {
+      "tag": "v7.0.1",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    "actions/upload-artifact": {
+      "tag": "v7.0.2",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    }
+  }
+}

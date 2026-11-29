@@ -1,0 +1,81 @@
+name: Build Island NoSplit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  THEOS: ${{ github.workspace }}/.theos-toolchain
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+jobs:
+  roothide-arm64e:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Select Apple Xcode 16.4 toolchain
+        run: |
+          set -euo pipefail
+          test -d /Applications/Xcode_16.4.app
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          xcrun clang --version
+          xcrun ld -version_details
+      - name: Checkout pinned native RootHide Theos
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: roothide/theos
+          ref: 958fea4f779943505b15b93c88bb4db8d97b346d
+          path: .theos-toolchain
+          submodules: recursive
+      - name: Checkout pinned SDK
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: theos/sdks
+          ref: 0222fd5413cf4b9af096f37b4621afa2688572f7
+          path: .sdk-source
+          sparse-checkout: iPhoneOS16.5.sdk
+      - name: Install build and signing dependencies
+        run: |
+          set -euo pipefail
+          for formula in dpkg xz ldid; do
+            brew list --formula "$formula" >/dev/null 2>&1 || brew install "$formula"
+          done
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+          mkdir -p "$THEOS/sdks"
+          cp -R .sdk-source/iPhoneOS16.5.sdk "$THEOS/sdks/"
+          echo "$THEOS/bin" >> "$GITHUB_PATH"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          sdk=pathlib.Path(os.environ['THEOS'])/'sdks/iPhoneOS16.5.sdk'
+          print('SDK METADATA:', (sdk/'SDKSettings.json').read_text()[:1000])
+          root=pathlib.Path('.')
+          control=root/'control'
+          lines=control.read_text().splitlines()
+          control.write_text('\n'.join('Version: 5.2.0-'+os.environ['GITHUB_RUN_NUMBER'] if x.startswith('Version:') else x for x in lines)+'\n')
+          PY
+      - name: Build complete native arm64e package and verify
+        run: |
+          set -euo pipefail
+          sh build.sh 2>&1 | tee cloud-build.log
+      - name: Upload package and verification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: TrollOpen-Island-NoSplit-arm64e-${{ github.run_number }}
+          path: |
+            packages/*.deb
+            PACKAGE-VERIFICATION.json
+            SOURCE-AUDIT.json
+            BUILD-DEPENDENCIES.json
+            cloud-build.log
+          if-no-files-found: error
+      - name: Upload failure logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: build-failure-${{ github.run_number }}
+          path: |
+            cloud-build.log
+            SOURCE-AUDIT.json
+          if-no-files-found: ignore

@@ -1,0 +1,9 @@
+Package: com.local.trollopenisland.nosplit
+Name: TrollOpen 灵动岛（无分屏）
+Version: 5.2.0
+Architecture: iphoneos-arm64e
+Description: Standalone reconstruction of TrollOpen 2.0.2 island features; app split-window engine and actions removed, no device whitelist or authorization gate. Not the original author's release.
+Maintainer: hech666
+Section: Tweaks
+Depends: firmware (>= 16.0), mobilesubstrate (>= 0.9.5000), preferenceloader, com.opa334.altlist
+Conflicts: com.charlieleung.trollopenjb
