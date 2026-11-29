@@ -9,4 +9,5 @@ NotificationIslandPrefs_LDFLAGS = -Wl,-undefined,error
 NotificationIslandPrefs_LIBRARIES = roothide
 NotificationIslandPrefs_INSTALL_PATH = /Library/PreferenceBundles
 NotificationIslandPrefs_RESOURCE_DIRS = ../source/Preferences/Resources
+NotificationIslandPrefs_RESOURCE_FILES = Info.plist
 include $(THEOS_MAKE_PATH)/bundle.mk

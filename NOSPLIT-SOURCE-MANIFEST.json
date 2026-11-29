@@ -199,7 +199,7 @@
     "control": "fad34cd6e373da50879da5dbbbf8c94cdfeaf710b3f11c7d7a8e10edee5c7b1c",
     "Makefile": "2b721a0406919b981570fb3f00ab7a25a274cfa2ddbc7ffdec320e7877942895",
     "TrollOpenIslandNoSplitBuild.mk": "8ec36447a3eb1731b1e8b5e5ccc911bf7d37f4013e253b9b5574152b0638fc9d",
-    "Prefs/Makefile": "b20be7acbd01746794eabdf00e31f61cd2bf85c5a5ef95bcaf93993dc9e97fcb",
+    "Prefs/Makefile": "9a0f91b0173a2a3799340be67c00f636f8348130dfba9f1493b882ce220a8fb4",
     "build.sh": "3ea0db774d26e97c1c073ec3cb8d1a77e3d31673a89f6d9b80f23fe09bd47b15",
     "NotificationIsland.plist": "e7dc57a8e03d8bfbdcc532669806e91849452e5974645aad9dffde2d6e2a90d5",
     ".github/workflows/build.yml": "9d955b0644a1db827628f78d1ddaa8ff584efd5539a17a92ae8c2fbe474ca6e5",
