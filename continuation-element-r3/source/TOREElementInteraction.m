@@ -2,7 +2,7 @@
 #import "TOREElementNativeHelpers.h"
 #import "TOREIslandRemainingSupport.h"
 
-@implementation DIMiniElement (TOREInteraction)
+@implementation NIIslandElement (TOREInteraction)
 // 0x24a04..0x25390, complete business flow; diagnostic-only logs omitted.
 - (void)handleIslandInteraction:(long long)interaction {
     if (!TOREOriginal_021370(@"interaction.notification", [self residentKey] ?: @"element")) return;
@@ -47,7 +47,7 @@
     if (!action) { _miniInteractionInProgress = NO; return; }
     BOOL invalidatedBeforeAction = [self isResidentLayout] && action != 3;
     if (invalidatedBeforeAction) {
-        [[DIMiniIslandManager sharedManager] invalidateElement:self reason:@"resident notification activated"];
+        [[NIIslandManager sharedManager] invalidateElement:self reason:@"resident notification activated"];
     }
     BOOL handled;
     NSString *reason;
@@ -59,7 +59,7 @@
         reason = @"native notification action";
     }
     if (handled) {
-        if (!invalidatedBeforeAction) [[DIMiniIslandManager sharedManager] invalidateElement:self reason:reason];
+        if (!invalidatedBeforeAction) [[NIIslandManager sharedManager] invalidateElement:self reason:reason];
         // Original success path DOES NOT clear _miniInteractionInProgress.
     } else {
         _miniInteractionInProgress = NO;

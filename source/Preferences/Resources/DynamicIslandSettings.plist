@@ -18,7 +18,7 @@
 			<key>id</key>
 			<string>notificationIslandEnabled</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>label</key>
@@ -28,9 +28,9 @@
 			<key>tojIconName</key>
 			<string>bell.fill</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>default</key>
-			<true/>
+			<false/>
 		</dict>
 		<dict>
 			<key>tojIconColor</key>
@@ -38,7 +38,7 @@
 			<key>id</key>
 			<string>notificationIslandDisableLandscape</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>label</key>
@@ -48,7 +48,7 @@
 			<key>tojIconName</key>
 			<string>rectangle.landscape.rotate</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>default</key>
 			<false/>
 		</dict>
@@ -76,7 +76,7 @@
 			<key>default</key>
 			<string>normal</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>MiniIslandStyle</string>
 			<key>tojIconName</key>
@@ -84,7 +84,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -102,7 +102,7 @@
 			<key>max</key>
 			<real>30.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>MiniIslandDisplayDuration</string>
 			<key>tojIconName</key>
@@ -110,7 +110,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>1.0</real>
 		</dict>
@@ -138,7 +138,7 @@
 			<key>default</key>
 			<string>nativeDefault</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>MiniIslandTapAction</string>
 			<key>tojIconName</key>
@@ -146,7 +146,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -172,7 +172,7 @@
 			<key>default</key>
 			<string>nativeQuickReply</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>MiniIslandLongPressAction</string>
 			<key>tojIconName</key>
@@ -180,7 +180,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -206,7 +206,7 @@
 			<key>default</key>
 			<string>nativeQuickReply</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>MiniIslandSwipeDownAction</string>
 			<key>tojIconName</key>
@@ -214,7 +214,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -228,7 +228,7 @@
 			<key>includeIdentifiersInSearch</key>
 			<true/>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>sections</key>
 			<array>
 				<dict>
@@ -249,7 +249,7 @@
 			<key>tojIconColor</key>
 			<string>#3E7BFA</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>useSearchBar</key>
 			<true/>
 		</dict>
@@ -259,7 +259,7 @@
 			<key>id</key>
 			<string>notificationPersistentIslandDisableLandscape</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>label</key>
@@ -269,7 +269,7 @@
 			<key>tojIconName</key>
 			<string>rectangle.landscape.rotate</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>default</key>
 			<false/>
 		</dict>
@@ -295,7 +295,7 @@
 			<key>id</key>
 			<string>TOJBNotificationIslandBlockedEvents</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>cell</key>
 			<string>PSLinkCell</string>
 			<key>isController</key>
@@ -307,7 +307,7 @@
 			<key>tojIconName</key>
 			<string>bell.slash</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -321,7 +321,7 @@
 			<key>includeIdentifiersInSearch</key>
 			<true/>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>sections</key>
 			<array>
 				<dict>
@@ -342,7 +342,7 @@
 			<key>tojIconColor</key>
 			<string>#FF9500</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>useSearchBar</key>
 			<true/>
 		</dict>
@@ -358,7 +358,7 @@
 			<key>id</key>
 			<string>LyricsEnabled</string>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>label</key>
@@ -368,9 +368,9 @@
 			<key>tojIconName</key>
 			<string>music.note</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>default</key>
-			<true/>
+			<false/>
 		</dict>
 		<dict>
 			<key>id</key>
@@ -388,7 +388,7 @@
 			<key>max</key>
 			<real>40.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>LyricsScrollSpeed</string>
 			<key>default</key>
@@ -398,7 +398,7 @@
 			<key>tojIconColor</key>
 			<string>#AF52DE</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>4.0</real>
 		</dict>
@@ -418,7 +418,7 @@
 			<key>max</key>
 			<real>60.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>LyricsOffsetY</string>
 			<key>default</key>
@@ -428,7 +428,7 @@
 			<key>tojIconColor</key>
 			<string>#AF52DE</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>-60.0</real>
 		</dict>
@@ -448,7 +448,7 @@
 			<key>max</key>
 			<real>80.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>LyricsHeight</string>
 			<key>default</key>
@@ -458,7 +458,7 @@
 			<key>tojIconColor</key>
 			<string>#AF52DE</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>-20.0</real>
 		</dict>
@@ -478,7 +478,7 @@
 			<key>max</key>
 			<real>340.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>LyricsWidth</string>
 			<key>default</key>
@@ -488,7 +488,7 @@
 			<key>tojIconColor</key>
 			<string>#AF52DE</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>100.0</real>
 		</dict>
@@ -508,7 +508,7 @@
 			<key>max</key>
 			<real>24.0</real>
 			<key>defaults</key>
-			<string>com.charlieleung.trollopenjbprefs</string>
+			<string>com.local.trollopenisland.notificationisland</string>
 			<key>key</key>
 			<string>LyricsFontSize</string>
 			<key>default</key>
@@ -518,7 +518,7 @@
 			<key>tojIconColor</key>
 			<string>#AF52DE</string>
 			<key>PostNotification</key>
-			<string>com.charlieleung.trollopenjbprefs-updated</string>
+			<string>com.local.trollopenisland.notificationisland-updated</string>
 			<key>min</key>
 			<real>8.0</real>
 		</dict>

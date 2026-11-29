@@ -83,7 +83,7 @@ TOREStandaloneReferenceDictionary(void) {
             @"selector": @"snapshotterForScreen:",
         },
         @"e7815b03c24d96af:3a6f0d9bc815427e:217:0": @{
-            @"class": @"DILyricsDoubleScrollLabel",
+            @"class": @"NILyricsLabel",
             @"selector": @"setText:",
         },
         @"f0a75d3c18e69b42:6c29d8b1a403f75e:208:0": @{

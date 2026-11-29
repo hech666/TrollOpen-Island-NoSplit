@@ -1,7 +1,7 @@
 #import <UIKit/UIKit.h>
 
 // Original metadata names, order and scalar types; no invented layout state.
-@interface DIMiniNotificationView : UIView <UIGestureRecognizerDelegate> {
+@interface NINotificationView : UIView <UIGestureRecognizerDelegate> {
 @protected
     long long _style;
     UIImageView *_iconView;

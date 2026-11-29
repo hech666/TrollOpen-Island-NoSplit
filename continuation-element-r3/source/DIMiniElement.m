@@ -4,7 +4,7 @@
 /* Original bytes only. Pure diagnostic dictionaries, sampling and NSLog omitted.
  * Missing methods remain DECLARED, not replaced by empty or success stubs.
  */
-@implementation DIMiniElement
+@implementation NIIslandElement
 @synthesize miniContentProvider = _miniContentProvider;
 @synthesize miniTitle = _miniTitle, miniMessage = _miniMessage;
 @synthesize residentKey = _miniResidentKey;
@@ -32,7 +32,7 @@
     if (!requestIcon && nativeImage) chosenIcon = nativeImage;
     else if (!chosenIcon && [UIImage respondsToSelector:@selector(systemImageNamed:)])
         chosenIcon = [UIImage systemImageNamed:@"bell.fill"];
-    DIMiniLayoutProvider *provider = [[DIMiniLayoutProvider alloc]
+    NILayoutProvider *provider = [[NILayoutProvider alloc]
         initWithStyle:style icon:chosenIcon
         appName:([appName length] ? appName : @"通知")
         time:([time length] ? time : @"--:--")
@@ -49,9 +49,9 @@
         [[provider runtimeLeadingProvider] setElement:self];
         [[provider runtimeMinimalProvider] setElement:self];
         [[provider runtimeTrailingProvider] setElement:self];
-        __weak DIMiniElement *weakSelf = self;
+        __weak NIIslandElement *weakSelf = self;
         void (^handler)(long long) = ^(long long interaction) {
-            DIMiniElement *strongSelf = weakSelf;
+            NIIslandElement *strongSelf = weakSelf;
             [strongSelf handleIslandInteraction:interaction];
         };
         [[provider notificationView] setInteractionHandler:handler];

@@ -5,13 +5,13 @@
 
 static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStringRef name,
                          const void *object, CFDictionaryRef userInfo) {
-    [(__bridge TOJBRLyricsAdapter *)observer refresh];
+    [(__bridge NILyricsAdapter *)observer refresh];
 }
 
-@implementation TOJBRLyricsAdapter {
+@implementation NILyricsAdapter {
     TOJBRLyricsAuthorization _authorization;
-    TOJBRLyricsState *_state;
-    TOJBRLyricsLabel *_label;
+    NILyricsState *_state;
+    NILyricsLabel *_label;
     __weak UIView *_host;
     NSInteger _mode;
     BOOL _recognized, _started;
@@ -22,8 +22,8 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
 - (instancetype)initWithAuthorization:(TOJBRLyricsAuthorization)authorization {
     if ((self=[super init])) {
         _authorization=[authorization copy];
-        _state=[[TOJBRLyricsState alloc] initWithAuthorization:authorization];
-        _label=[[TOJBRLyricsLabel alloc] initWithFrame:CGRectZero]; _label.hidden=YES;
+        _state=[[NILyricsState alloc] initWithAuthorization:authorization];
+        _label=[[NILyricsLabel alloc] initWithFrame:CGRectZero]; _label.hidden=YES;
         _mode=NSIntegerMin;
     }
     return self;
@@ -32,21 +32,21 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
 // Only preference changes additionally have a Darwin observer. Lyrics are NOT Darwin IPC.
 - (void)start {
     if (_started) return; _started=YES; ++_generation;
-    __weak TOJBRLyricsAdapter *weakSelf=self;
+    __weak NILyricsAdapter *weakSelf=self;
     NSNotificationCenter *c=NSNotificationCenter.defaultCenter;
-    _lyricsObserver=[c addObserverForName:@"com.charlieleung.trollopenjb.lyrics" object:nil
+    _lyricsObserver=[c addObserverForName:@"com.local.trollopenisland.notificationisland.lyrics" object:nil
                                   queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) {
-        TOJBRLyricsAdapter *self=weakSelf; if (!self) return;
+        NILyricsAdapter *self=weakSelf; if (!self) return;
         TOJBRLyricsEffect effect=[self->_state consumeNotificationUserInfo:n.userInfo];
         if (effect==TOJBRLyricsHide) self->_label.hidden=YES;
         else if (effect==TOJBRLyricsRefresh) [self refresh];
     }];
-    _prefsObserver=[c addObserverForName:@"com.charlieleung.trollopenjbprefs-updated" object:nil
+    _prefsObserver=[c addObserverForName:@"com.local.trollopenisland.notificationisland-updated" object:nil
                                  queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) {
         [weakSelf refresh];
     }];
     CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),(__bridge void *)self,
-        PrefsChanged,CFSTR("com.charlieleung.trollopenjbprefs-updated"),NULL,
+        PrefsChanged,CFSTR("com.local.trollopenisland.notificationisland-updated"),NULL,
         CFNotificationSuspensionBehaviorDeliverImmediately);
     // 0x34158 process condition. Not a permission or device-authorization test.
     if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]
@@ -59,7 +59,7 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
     if (_prefsObserver) [c removeObserver:_prefsObserver];
     _lyricsObserver=nil; _prefsObserver=nil;
     CFNotificationCenterRemoveObserver(CFNotificationCenterGetDarwinNotifyCenter(),
-        (__bridge void *)self,CFSTR("com.charlieleung.trollopenjbprefs-updated"),NULL);
+        (__bridge void *)self,CFSTR("com.local.trollopenisland.notificationisland-updated"),NULL);
 }
 - (void)dealloc { [self stop]; }
 // 0x34208 + 0x37830 + 0x34288/379ac: immediate query, then recursive 1-second delay.
@@ -74,13 +74,13 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
             void *handle=dlopen("/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote",5);
             getInfo=(MRGetInfo)dlsym(handle?:RTLD_DEFAULT,"MRMediaRemoteGetNowPlayingInfo");
         });
-        __weak TOJBRLyricsAdapter *weakSelf=self;
+        __weak NILyricsAdapter *weakSelf=self;
         if (getInfo) getInfo(dispatch_get_main_queue(),^(CFDictionaryRef info) {
-            TOJBRLyricsAdapter *self=weakSelf; if (!self) return;
+            NILyricsAdapter *self=weakSelf; if (!self) return;
             if ([self->_state consumeNowPlayingDictionary:(__bridge id)info]==TOJBRLyricsRefresh) [self refresh];
         });
     }
-    __weak TOJBRLyricsAdapter *weakSelf=self;
+    __weak NILyricsAdapter *weakSelf=self;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW,NSEC_PER_SEC),dispatch_get_main_queue(),^{
         [weakSelf pollAndSchedule:generation];
     });
@@ -94,7 +94,7 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
 // are deliberately NOT invented. Bind a separately verified host before calling.
 - (void)refresh {
     if (!NSThread.isMainThread) {
-        __weak TOJBRLyricsAdapter *weakSelf=self;
+        __weak NILyricsAdapter *weakSelf=self;
         dispatch_async(dispatch_get_main_queue(),^{ [weakSelf refresh]; }); return;
     }
     UIView *host=_host;
@@ -108,7 +108,7 @@ static void PrefsChanged(CFNotificationCenterRef center, void *observer, CFStrin
     _label.scrollSpeed=s.scrollSpeed; _label.scrolltotrail=YES;
     _label.textColor=UIColor.whiteColor; _label.font=[UIFont boldSystemFontOfSize:s.fontSize];
     _label.textAlignment=NSTextAlignmentCenter;
-    _label.frame=TOJBRLyricsLabelFrame(host.bounds,s); _label.text=_state.text; _label.hidden=NO;
+    _label.frame=NILyricsLabelFrame(host.bounds,s); _label.text=_state.text; _label.hidden=NO;
     [host bringSubviewToFront:_label];
 }
 @end

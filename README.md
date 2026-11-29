@@ -1,4 +1,4 @@
-# TrollOpen Island — NoSplit Standalone
+# 通知上岛
 
 An independent, experimental source reconstruction of the Dynamic Island features/settings observed in TrollOpen 2.0.2. This fork is not the original author's source or release and is not a binary patch. It deliberately removes both the application split-window engine and the reconstructed device-licensing subsystem.
 
@@ -17,13 +17,13 @@ This fork does not retrieve a device identifier, query MobileGestalt, compare de
 The policy now reads normal local preferences:
 
 - `notificationIslandEnabled` controls new notification/resident presentation and interaction; existing per-app resident selection, blocked app/event filters and landscape restrictions remain at their request/layout call sites.
-- Lyrics use the existing `LyricsEnabled` / `isEnableShowLyrics` preference reader, including its existing defaults. Lyrics remain independent of the notification master switch.
-- Lyrics commit rechecks the lyrics enable state and supplies the 1,024-character limit. The existing font, speed, geometry and metadata/text behavior is retained.
+- Lyrics use `LyricsEnabled` / `isEnableShowLyrics` in the independent suite and default OFF. Lyrics remain independent of the notification master switch.
+- Lyrics commit rechecks the lyrics enable state and supplies the 1,024-character limit. Font, speed, geometry and metadata/text processing are retained; old external preference-suite fallback is removed for coexistence.
 - Action `none` still performs no configured notification action. Turning notifications off retains invalidation/cleanup, and explicit dismiss events can still remove previously displayed elements.
 
 `TOREIslandReadCapabilities`, `TOREIslandCapabilitiesAreCurrent` and `TOREIslandAllowsEvent` are local configuration interfaces. A fully disabled configuration is valid data, not an authorization failure. The 24-byte compatibility snapshot retains its field offsets, but its final eight bytes are reserved zeroes with no authentication meaning. Address-labelled `TORECoreOriginal_*` entry points are compatibility wrappers for the redesigned semantics, **not claims of original behavioral equivalence**.
 
-The resolver retains 22 known native API mappings with their actual record pairs/IDs and class/selector names. These records are API identifiers, not device grants. Twelve unused split/function records were removed. Unknown/malformed references fail lookup and missing classes resolve to nil. Existing caller class/selector checks, PAC handling, typed native IMPs and live hook ABI preflights remain in place; this is not a claim that every private API on every OS has been runtime-tested. No fake system class, custom weak backend, successful authorization stub or `dynamic_lookup` escape is introduced.
+The resolver retains 22 known native API mappings with their actual record pairs/IDs and class/selector names. These records are API identifiers, not device grants. Twelve unused split/function records were removed. Unknown/malformed references fail lookup and missing classes resolve to nil. Existing caller class/selector checks, PAC handling and typed native IMPs remain. Live hooks are preflighted and installed independently, with per-selector ABI and installation diagnostics; unavailable auxiliary hooks do not prevent the notification banner hook from being attempted. This is not a claim that every private API on every OS has been runtime-tested. No fake system class, custom weak backend, successful authorization stub or `dynamic_lookup` escape is introduced.
 
 ## Build and source checks
 
@@ -44,7 +44,7 @@ For focused local cross-compilation in the Minis toolchain environment, the avai
 
 ## Installation and validation boundaries
 
-Package ID: `com.local.trollopenisland.nosplit`. The original preference domain and Darwin notification names are retained for compatibility; preferences are not reset. The package conflicts with `com.charlieleung.trollopenjb`, because loading both would duplicate hooks/classes and preferences. Do not install both.
+Package ID: `com.local.trollopenisland.notificationisland`. The package has distinct installed binary, bundle and PreferenceLoader paths from the original TrollOpen package and does not declare a conflict with `com.charlieleung.trollopenjb`. It replaces the earlier test package `com.local.trollopenisland.nosplit` to avoid overlapping files. All custom runtime classes use independent names; class-symbol aliases, dynamic resolver mappings, the aperture client identifier, preference suite, test/Darwin notifications, local lyrics channel and orientation state file are isolated. No original preferences are migrated, reset or deleted. Notification and lyrics features default OFF: configure this package separately in Settings → 通知上岛. The URL scheme is notificationisland:// (the original dynamicisland:// is not intercepted). Keep the original notification/lyrics-island features OFF while testing this package; enabling both implementations simultaneously can still cause overlapping presentation. Package-manager coexistence and class/config isolation are checked; device-side hook interaction is not proven.
 
 There is no post-install restart, device operation or automatic preference deletion. Compilation, static source audit and deb verification do not establish live hook correctness, arm64e/PAC runtime behavior, notification delivery, lyrics visibility or device compatibility. Those require separate device-side testing, especially enable/disable transitions, resident cleanup, native reply/default actions and absent/private-API cases.
 

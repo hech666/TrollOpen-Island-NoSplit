@@ -16,7 +16,7 @@
     static TOREIslandManagerState *manager;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        manager = [TOREIslandManagerState new]; // original fixed DIMiniIslandManager
+        manager = [TOREIslandManagerState new]; // original fixed NIIslandManager
         manager.residentPresentationGenerationsByGroup = [NSMutableDictionary dictionary];
         manager.activeElementsByIdentifier = [NSMutableDictionary dictionary];
         manager.activeAssertionsByIdentifier = [NSMutableDictionary dictionary];

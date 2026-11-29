@@ -98,7 +98,7 @@ static NSString *TOREPresentationTimeString(id request) { // 0x2ab7c
     reference = TOREPresentationOriginal_7a764(UINT64_C(0x8a51d6f30c2e947b),
         UINT64_C(0xe49b1072c8f563ad), 0xd4, 0, caller);
     SEL serverElementSelector = TOREPresentationOriginal_7a9f0(&reference);
-    Class elementClass = (__bridge Class)(void *)&TOREOriginalDIMiniElementSymbol;
+    Class elementClass = (__bridge Class)(void *)&TOREOriginalNIIslandElementSymbol;
     if (!applicationClass || !controllerClass || !providedElementClass ||
         !controllerSelector || !registrationSelector || !serverElementSelector ||
         ![application isKindOfClass:applicationClass] ||
@@ -128,7 +128,7 @@ static NSString *TOREPresentationTimeString(id request) { // 0x2ab7c
         } else if (completion) completion(NO);
         return;
     }
-    Class identifierClass = (__bridge Class)(void *)&TOREOriginalDIMiniIdentifierSymbol;
+    Class identifierClass = (__bridge Class)(void *)&TOREOriginalNIIdentifierSymbol;
     id identifying = [(id<TOREIslandPresentationIdentifier>)[identifierClass alloc]
         initWithElementIdentifier:[NSString stringWithFormat:@"element-%@", identifier]];
     id<TOREIslandPresentationElement> element = [(id<TOREIslandPresentationElement>)[elementClass alloc]
@@ -313,7 +313,7 @@ static NSString *TOREPresentationTimeString(id request) { // 0x2ab7c
     id requestIdentifier = [identifier length] ? identifier : [[NSUUID UUID] UUIDString];
     id time = TOREPresentationTimeString(nil);
     long long style = TOREIslandStyle();
-    [self showTitle:title message:message icon:nil appName:@"TrollOpen" time:time style:style
+    [self showTitle:title message:message icon:nil appName:@"通知上岛" time:time style:style
         requestIdentifier:requestIdentifier resident:resident notificationViewController:nil
         notificationRequest:nil completion:nil];
 }

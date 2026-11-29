@@ -37,7 +37,7 @@ UIImage *TOREElementResolveRequestIcon(id request, id controller) { // 0x1eecc
     return TOREOriginal_02ffd0(TOREOriginal_0205d0(staticProvider, @"icons"));
 }
 
-@implementation DIMiniElement (TORENativeProvider)
+@implementation NIIslandElement (TORENativeProvider)
 - (void)syncStaticContentProvider { // 0x22f80
     if (_miniNotificationViewController && [_miniNotificationViewController respondsToSelector:@selector(staticContentProvider)]) {
         id provider = [_miniNotificationViewController staticContentProvider];
@@ -47,13 +47,13 @@ UIImage *TOREElementResolveRequestIcon(id request, id controller) { // 0x1eecc
 - (BOOL)usesNativeStaticProvider { // 0x22eb0
     [self adoptNativeStaticProviderIfAvailable];
     id provider = _miniContentProvider;
-    return [provider isKindOfClass:[DIMiniLayoutProvider class]]
+    return [provider isKindOfClass:[NILayoutProvider class]]
         && ![provider notificationView] && [provider nativeLeadingView] != nil;
 }
 - (id)nativeLeadingView { // 0x23294
     if (!_miniNativeLeadingView) {
         id provider = _miniContentProvider;
-        if ([provider isKindOfClass:[DIMiniLayoutProvider class]]) _miniNativeLeadingView = [provider nativeLeadingView];
+        if ([provider isKindOfClass:[NILayoutProvider class]]) _miniNativeLeadingView = [provider nativeLeadingView];
     }
     return _miniNativeLeadingView;
 }
@@ -63,7 +63,7 @@ UIImage *TOREElementResolveRequestIcon(id request, id controller) { // 0x1eecc
     if (!controller || ![controller respondsToSelector:@selector(staticContentProvider)]) return;
     id nativeProvider = [controller staticContentProvider];
     id provider = _miniContentProvider;
-    if (![provider isKindOfClass:[DIMiniLayoutProvider class]]) return;
+    if (![provider isKindOfClass:[NILayoutProvider class]]) return;
     UIImage *requestIcon = TOREElementResolveRequestIcon(_miniNotificationRequest, controller);
     if (requestIcon) [provider updateIcon:requestIcon];
     UIView *leading = TOREElementExtractLeading(nativeProvider);

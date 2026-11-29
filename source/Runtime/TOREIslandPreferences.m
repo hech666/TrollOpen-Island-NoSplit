@@ -2,8 +2,8 @@
 #import <CoreFoundation/CoreFoundation.h>
 #import <objc/message.h>
 
-NSString * const TOREIslandDomain = @"com.charlieleung.trollopenjbprefs";
-NSString * const TOREIslandPreferencesChanged = @"com.charlieleung.trollopenjbprefs-updated";
+NSString * const TOREIslandDomain = @"com.local.trollopenisland.notificationisland";
+NSString * const TOREIslandPreferencesChanged = @"com.local.trollopenisland.notificationisland-updated";
 
 // 0x263cc: only accepts nonempty NSString, not arbitrary description/stringValue.
 NSString *TOREIslandNonemptyString(id value) {
@@ -29,13 +29,13 @@ id TOREIslandCopyPreference(NSString *key) {
     return nil;
 }
 
-// 0x2aa2c..0x2ab7c: CF path type-checks booleans/numbers; invalid CF type -> YES.
+// Independent package: absent or invalid enable values default OFF.
 // Persistent-domain fallback directly sends boolValue, matching the binary.
 BOOL TOREIslandNotificationEnabled(void) {
     CFPropertyListRef raw = CFPreferencesCopyAppValue(CFSTR("notificationIslandEnabled"),
                                        (__bridge CFStringRef)TOREIslandDomain);
     if (raw) {
-        BOOL result = YES;
+        BOOL result = NO;
         CFTypeID type = CFGetTypeID(raw);
         if (type == CFBooleanGetTypeID()) result = CFBooleanGetValue((CFBooleanRef)raw);
         else if (type == CFNumberGetTypeID()) result = [(__bridge id)raw boolValue];
@@ -44,7 +44,7 @@ BOOL TOREIslandNotificationEnabled(void) {
     }
     id value = [[NSUserDefaults standardUserDefaults]
                  persistentDomainForName:TOREIslandDomain][@"notificationIslandEnabled"];
-    return value ? [value boolValue] : YES;
+    return value ? [value boolValue] : NO;
 }
 
 // 0x2add8..0x2af80. Deliberately preserve nil messaging: nil comparison returns 0,
@@ -114,7 +114,7 @@ NSInteger TOREIslandOrientation(id service) {
     }
     return sHasOrientation ? sOrientation : 0;
 }
-// 0x2a988. Service must be the original TOJBClass037 sharedInstance (dependency).
+// 0x2a988. Service must be the original NIOrientationService sharedInstance (dependency).
 BOOL TOREIslandDisabledInLandscape(BOOL resident, id service) {
     NSInteger orientation = TOREIslandOrientation(service);
     if (((NSUInteger)orientation - 3U) > 1) return NO;

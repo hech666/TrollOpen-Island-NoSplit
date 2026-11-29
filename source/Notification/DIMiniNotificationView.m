@@ -11,7 +11,7 @@
 
 // Static source reconstruction, including the separately verified interaction methods.
 // This view class is not a complete System Aperture integration or runnable tweak.
-@implementation DIMiniNotificationView
+@implementation NINotificationView
 @dynamic residentLayout;
 
 // 0x1384c..0x13ea0; normal path ends at 0x13e18; remainder is ARC EH cleanup.
@@ -258,7 +258,7 @@
     [super layoutSubviews];
     if (!_didLogFirstLayout && CGRectGetWidth(self.bounds) > 1.0 && CGRectGetHeight(self.bounds) > 1.0) {
         _didLogFirstLayout = YES;
-        NSLog(@"[MiniIsland] notification view laid out: %@ bounds=%@ window=%@",
+        NSLog(@"[NotificationIsland] notification view laid out: %@ bounds=%@ window=%@",
               self.accessibilityIdentifier, NSStringFromCGRect(self.bounds), self.window);
     }
     if (!_scrollView || !_scrollLabel) return;
@@ -273,9 +273,9 @@
     _scrollView.contentOffset = CGPointZero;
     if (_scrollAnimationStarted || _scrollAnimationPending || !(CGRectGetWidth(_scrollView.bounds) > 0.0)) return;
     _scrollAnimationPending = YES;
-    __weak DIMiniNotificationView *weakSelf = self;
+    __weak NINotificationView *weakSelf = self;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 250000000LL), dispatch_get_main_queue(), ^{
-        DIMiniNotificationView *view = weakSelf;
+        NINotificationView *view = weakSelf;
         if (!view || !view->_scrollView || !view->_scrollLabel) return;
         view->_scrollAnimationPending = NO;
         CGFloat h = fmax(CGRectGetHeight(view->_scrollView.bounds), 15.0);

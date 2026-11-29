@@ -83,13 +83,13 @@ NSString *TOREOriginal_030c48(id request) {
 // 30358..30544. Canonical original preference read, including actual defaults.
 id TOREOriginal_030358(NSString *key) {
     if (![key length]) return nil;
-    CFPropertyListRef copied=CFPreferencesCopyAppValue((__bridge CFStringRef)key,CFSTR("com.charlieleung.trollopenjbprefs"));
+    CFPropertyListRef copied=CFPreferencesCopyAppValue((__bridge CFStringRef)key,CFSTR("com.local.trollopenisland.notificationisland"));
     if (copied) {
         id result=[(__bridge id)copied copy];
         CFRelease(copied);
         return result;
     }
-    id result=[[[NSUserDefaults standardUserDefaults] persistentDomainForName:@"com.charlieleung.trollopenjbprefs"][key] copy];
+    id result=[[[NSUserDefaults standardUserDefaults] persistentDomainForName:@"com.local.trollopenisland.notificationisland"][key] copy];
     if (result) return result;
     if ([key isEqualToString:@"MiniIslandTapAction"]) return @"nativeDefault";
     if ([key isEqualToString:@"MiniIslandLongPressAction"]) return @"nativeQuickReply"; // NoSplit release default only.

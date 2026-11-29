@@ -56,7 +56,7 @@ static void TOREWriteTestRequest(NSDictionary *request, NSString *notification) 
 // 0x64b4 / 0x6518.
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"灵动岛（无分屏）";
+    self.title = @"通知上岛";
     [TOREPrefsStyle applyStyleToListController:self];
 }
 - (void)viewWillAppear:(BOOL)animated {
@@ -111,16 +111,16 @@ static void TOREWriteTestRequest(NSDictionary *request, NSString *notification) 
 // 0x69d0. This writes a request; it does NOT synthesize a local UNNotification.
 - (void)testNotification:(id)sender {
     TOREWriteTestRequest(@{@"title": @"通知上岛测试", @"message": @"这是一条测试通知"},
-        @"com.charlieleung.trollopenjbprefs-testNotification");
+        @"com.local.trollopenisland.notificationisland-testNotification");
 }
 // 0x6ab4 / 0x6be0: present in binary, but NOT exposed by this version's island plist.
 - (void)testPersistentNotification:(id)sender {
     TOREWriteTestRequest(@{@"title": @"通知常驻测试", @"message": @"这是一条通知常驻测试",
-        @"resident": @YES, @"requestIdentifier": @"trollopenjbprefs-test-notification-persistent"},
-        @"com.charlieleung.trollopenjbprefs-testNotification");
+        @"resident": @YES, @"requestIdentifier": @"notificationisland-test-notification-persistent"},
+        @"com.local.trollopenisland.notificationisland-testNotification");
 }
 - (void)stopPersistentNotificationTest:(id)sender {
-    TOREWriteTestRequest(nil, @"com.charlieleung.trollopenjbprefs-stopPersistentNotificationTest");
+    TOREWriteTestRequest(nil, @"com.local.trollopenisland.notificationisland-stopPersistentNotificationTest");
 }
 
 // 0x6c48.
@@ -185,7 +185,7 @@ static void TOREWriteTestRequest(NSDictionary *request, NSString *notification) 
     CFPreferencesSetAppValue((__bridge CFStringRef)TOREBlockedEventsKey,
         (__bridge CFArrayRef)[blocked copy], (__bridge CFStringRef)TOREPreferencesDomain);
     CFPreferencesAppSynchronize((__bridge CFStringRef)TOREPreferencesDomain);
-    TOREPostDarwin(@"com.charlieleung.trollopenjbprefs-updated");
+    TOREPostDarwin(@"com.local.trollopenisland.notificationisland-updated");
     [specifier setProperty:@((int)(index == NSNotFound)) forKey:@"selectedEvent"];
     [self.table reloadData];
 }

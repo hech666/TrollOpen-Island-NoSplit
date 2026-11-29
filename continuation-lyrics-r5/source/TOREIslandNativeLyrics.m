@@ -41,9 +41,9 @@ static BOOL TORELyricsGuard(id object,SEL command,uint32_t token,void *caller) {
 static char TORELyricsLabelKey, TORELyricsWeakKey, TORELyricsOwnedKey;
 static __weak id TORELyricsCurrent;
 static BOOL TORELyricsUpdating;
-static TOJBRLyricsState *TORELyricsState(void) {
-    static TOJBRLyricsState *state; static dispatch_once_t once;
-    dispatch_once(&once,^{ state=[[TOJBRLyricsState alloc] initWithAuthorization:TORELyricsR5Authorization()]; });
+static NILyricsState *TORELyricsState(void) {
+    static NILyricsState *state; static dispatch_once_t once;
+    dispatch_once(&once,^{ state=[[NILyricsState alloc] initWithAuthorization:TORELyricsR5Authorization()]; });
     return state;
 }
 // 35540,35728,357f4. Only KVC catches exceptions; native getter is not rewritten.
@@ -65,11 +65,11 @@ static id TORELyricsProvider(id object) {
 }
 static id TORELyricsWeakValue(id object) {
     id box=objc_getAssociatedObject(object,&TORELyricsWeakKey);
-    return [box isKindOfClass:TOJBRLyricsWeakReference.class] ? [(TOJBRLyricsWeakReference *)box value]:nil;
+    return [box isKindOfClass:NILyricsWeakReference.class] ? [(NILyricsWeakReference *)box value]:nil;
 }
 static void TORELyricsAssociateWeak(UIView *host,id element) {
     if (!host) return;
-    TOJBRLyricsWeakReference *box=[TOJBRLyricsWeakReference new];box.value=element;
+    NILyricsWeakReference *box=[NILyricsWeakReference new];box.value=element;
     objc_setAssociatedObject(host,&TORELyricsWeakKey,box,OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
 static NSString *TORELyricsIdentifier(id object) {
@@ -153,7 +153,7 @@ static void TORELyricsStyle(UIView *label,TOJBRLyricsSettings s) {
 }
 static void TORELyricsPaint(UIView *label,UIView *host) {
     TOJBRLyricsSettings s=TOJBRLyricsReadSettings();
-    TORELyricsStyle(label,s); label.frame=TOJBRLyricsLabelFrame(host.bounds,s);
+    TORELyricsStyle(label,s); label.frame=NILyricsLabelFrame(host.bounds,s);
     TORELyricsWriteText(label,TORELyricsState().text);label.hidden=NO;
     [host bringSubviewToFront:label];
 }
@@ -230,16 +230,16 @@ static void TORELyricsStart(void) {
         (void)TORELyricsState();
         NSNotificationCenter *center=NSNotificationCenter.defaultCenter;
         // NSNotificationCenter retains the tokens for this process lifetime.
-        [center addObserverForName:@"com.charlieleung.trollopenjb.lyrics" object:nil
+        [center addObserverForName:@"com.local.trollopenisland.notificationisland.lyrics" object:nil
              queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n){
             TOJBRLyricsEffect effect=[TORELyricsState() consumeNotificationUserInfo:n.userInfo];
             if (effect==TOJBRLyricsHide) TORELyricsHide(TORELyricsCurrent,NO);
             else if (effect==TOJBRLyricsRefresh) TORELyricsRefresh();
         }];
-        [center addObserverForName:@"com.charlieleung.trollopenjbprefs-updated" object:nil
+        [center addObserverForName:@"com.local.trollopenisland.notificationisland-updated" object:nil
              queue:NSOperationQueue.mainQueue usingBlock:^(__unused NSNotification *n){TORELyricsRefresh();}];
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),NULL,
-            TORELyricsPrefs,CFSTR("com.charlieleung.trollopenjbprefs-updated"),NULL,
+            TORELyricsPrefs,CFSTR("com.local.trollopenisland.notificationisland-updated"),NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
         if (TORELyricsSpringBoard()) {TORELyricsPoll();TORELyricsSchedule();}
     });
@@ -331,9 +331,9 @@ void TORELyricsR5Install(void) {
             MSHookMessageEx(scene,mode,(IMP)TORELyricsSetMode,(IMP *)&TORELyricsOrigMode);
             if (TORELyricsOrigMode) installed|=8u; else failed|=8u;
         } else failed|=8u;
-        NSLog(@"[TrollOpenIslandNoSplit] lyrics hook mask=0x%lx failed=0x%lx",(unsigned long)installed,(unsigned long)failed);
+        NSLog(@"[NotificationIsland] lyrics hook mask=0x%lx failed=0x%lx",(unsigned long)installed,(unsigned long)failed);
         if (installed!=0x0fu) {
-            NSLog(@"[TrollOpenIslandNoSplit] lyric polling disabled: native hook set incomplete");
+            NSLog(@"[NotificationIsland] lyric polling disabled: native hook set incomplete");
             return;
         }
         if (NSThread.isMainThread) TORELyricsStart();

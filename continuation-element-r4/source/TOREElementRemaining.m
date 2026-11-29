@@ -6,7 +6,7 @@
 /* Only original diagnostic strings/dictionaries/NSLog sampling are omitted.
  * Ordinary literal returns below are original instructions, not filler stubs.
  */
-@implementation DIMiniElement (TOREElementRemaining)
+@implementation NIIslandElement (TOREElementRemaining)
 - (BOOL)hasActivityBehavior { return [self isResident]; } // 0x246fc tail send
 - (BOOL)isAffiliatedWithSessionMonitor { return NO; } // 0x24700
 - (id)keyColor { return nil; } // 0x24708
@@ -65,10 +65,10 @@
     NSString *section = TOREElementR4Original_0263cc([[self notificationRequest] sectionIdentifier]);
     if (![section length] || ![bundle isEqualToString:section]) return NO;
     [self setSuppressed:YES];
-    __weak DIMiniElement *weakSelf = self;
+    __weak NIIslandElement *weakSelf = self;
     void (^invalidate)(void) = ^{
-        DIMiniElement *strongSelf = weakSelf;
-        if (strongSelf) [[DIMiniIslandManager sharedManager] invalidateElement:strongSelf reason:@"corresponding app became frontmost"];
+        NIIslandElement *strongSelf = weakSelf;
+        if (strongSelf) [[NIIslandManager sharedManager] invalidateElement:strongSelf reason:@"corresponding app became frontmost"];
     };
     if ([NSThread isMainThread]) invalidate();
     else dispatch_async(dispatch_get_main_queue(), invalidate);
@@ -77,7 +77,7 @@
 @end
 
 #import <ptrauth.h>
-@implementation DIMiniElement (TOREElementRemainingExit)
+@implementation NIIslandElement (TOREElementRemainingExit)
 // Complete original caller 0x21dfc..0x22a50. Protected resolver internals are
 // required imports; this caller does not guess their class or selector results.
 - (void)exitResidentLayoutAnimated:(BOOL)animated {
@@ -90,7 +90,7 @@
     _miniResidentLayout = NO;
     _miniLayoutMode = 3;
     id provider = _miniContentProvider;
-    if ([provider isKindOfClass:[DIMiniLayoutProvider class]]) {
+    if ([provider isKindOfClass:[NILayoutProvider class]]) {
         [provider setResidentLayoutState:NO count:TOREElementR4Original_01fc80([self notificationRequest])];
         [provider setMinimalContentViewProvider:nil];
         [provider setSecondaryContentViewProvider:nil];

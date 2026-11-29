@@ -22,16 +22,16 @@
 - (void)setLayoutMode:(long long)mode reason:(long long)reason;
 @end
 
-@implementation DIMiniElement (TORELayout)
+@implementation NIIslandElement (TORELayout)
 - (void)refreshResidentLayoutCount { // 0x1fb48..0x1fc80
     if (!_miniResidentLayout) return;
     id provider = _miniContentProvider;
-    if ([provider isKindOfClass:[DIMiniLayoutProvider class]])
+    if ([provider isKindOfClass:[NILayoutProvider class]])
         [provider updateResidentCount:TOREOriginal_01fc80([self notificationRequest])];
 }
 - (void)requestResidentLayoutRefresh { // 0x1fe34..0x205d0
     id<TOREElementLayoutProviderABI> provider = _miniContentProvider;
-    if (![provider isKindOfClass:[DIMiniLayoutProvider class]]) return;
+    if (![provider isKindOfClass:[NILayoutProvider class]]) return;
     [provider updateLayoutConstraintsForResidentState];
     // Original deliberately re-queries each view/superview for layoutIfNeeded.
     [[provider notificationView].superview setNeedsLayout];
@@ -67,7 +67,7 @@
         ? (((unsigned long long)mode - 1ULL <= 2ULL) ? mode : 2) : 3;
     _miniLayoutMode = accepted;
     id<TOREElementLayoutProviderABI> provider = _miniContentProvider;
-    if ([provider isKindOfClass:[DIMiniLayoutProvider class]]) [provider setMinimalPresentationActive:accepted == 1];
+    if ([provider isKindOfClass:[NILayoutProvider class]]) [provider setMinimalPresentationActive:accepted == 1];
     [super setLayoutMode:accepted reason:reason];
 }
 - (id)leadingView { // 0x244ec..0x2458c
@@ -76,7 +76,7 @@
 }
 - (id)minimalView { // 0x2458c..0x24620
     id<TOREElementLayoutProviderABI> provider = [self miniContentProvider];
-    return [provider isKindOfClass:[DIMiniLayoutProvider class]] ? [provider minimalView] : nil;
+    return [provider isKindOfClass:[NILayoutProvider class]] ? [provider minimalView] : nil;
 }
 - (id)detachedMinimalView { return nil; } // 0x24620 mov x0,#0; ret
 - (id)trailingView { return [(id<TOREElementLayoutProviderABI>)[self miniContentProvider] trailingView]; } // 0x24628
@@ -113,7 +113,7 @@
     }
     if ([self isResident] || [self isResidentLayout] || ![view isKindOfClass:[UIView class]]) return;
     id<TOREElementLayoutProviderABI> provider = _miniContentProvider;
-    if (![provider isKindOfClass:[DIMiniLayoutProvider class]] || !provider) return;
+    if (![provider isKindOfClass:[NILayoutProvider class]] || !provider) return;
     [provider layoutHostContainerViewWillLayoutSubviews:view];
     [(UIView *)view setNeedsLayout];
     [(UIView *)view layoutIfNeeded];
@@ -123,10 +123,10 @@
 @end
 
 #include <math.h>
-@implementation DIMiniElement (TORELayoutDid)
+@implementation NIIslandElement (TORELayoutDid)
 - (void)layoutHostContainerViewDidLayoutSubviews:(id)view { // 0x23dc0..0x2435c
     id<TOREElementLayoutProviderABI> provider = [self miniContentProvider];
-    if ([self isResidentLayout] && [provider isKindOfClass:[DIMiniLayoutProvider class]]) {
+    if ([self isResidentLayout] && [provider isKindOfClass:[NILayoutProvider class]]) {
         UIView *trailing = [provider runtimeTrailingView];
         if (!trailing.superview && [view isKindOfClass:[UIView class]]) {
             [(UIView *)view addSubview:trailing];

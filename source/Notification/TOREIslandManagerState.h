@@ -2,12 +2,12 @@
 #import <dispatch/dispatch.h>
 
 /* Recovered original-method subset, NOT a show/presentation backend.
- * Standalone renamed class: original DIMiniIslandManager (0x152dd8).
- * No DIMiniElement/SAAssertion/SystemAperture class is implemented here.
+ * Standalone renamed class: original NIIslandManager (0x152dd8).
+ * No NIIslandElement/SAAssertion/SystemAperture class is implemented here.
  */
 
 /* These selectors belong to real external objects. Declaration only.
- * DIMiniElement metadata: diagnosticResidentLayoutManuallyExpanded returns
+ * NIIslandElement metadata: diagnosticResidentLayoutManuallyExpanded returns
  * _Bool; residentGroupIdentifier is an object/copy property.
  */
 @protocol TOREIslandOriginalElementSelectors <NSObject>
@@ -35,7 +35,7 @@ FOUNDATION_EXPORT void TOREIslandOriginalElementDiagnostic_0x1d8a4(
 
 @interface TOREIslandManagerState : NSObject {
     /* Original arm64e layout, offsets relative to NSObject instance start. */
-    id<TOREIslandOriginalElementSelectors> _currentElement;    // 0x08 DIMiniElement *
+    id<TOREIslandOriginalElementSelectors> _currentElement;    // 0x08 NIIslandElement *
     id _currentAssertion;                                    // 0x10 SAAssertion *
     NSString *_currentRequestIdentifier;                    // 0x18
     unsigned long long _residentPresentationGeneration;      // 0x20

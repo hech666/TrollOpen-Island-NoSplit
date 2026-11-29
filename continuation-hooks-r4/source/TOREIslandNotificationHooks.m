@@ -20,7 +20,7 @@ static TORESuppressIMP TOREOrigSuppress;
 static TORECollapseIMP TOREOrigCollapse;
 static TOREActionIMP TOREOrigTap, TOREOrigResize;
 static TOREURLIMP TOREOrigURL;
-static NSUInteger TOREInstalled;
+static uint32_t TOREInstalledMask;
 
 static TOREPresentationProtectedReference TOREBannerReference(void *caller) {
     return TOREPresentationOriginal_7a764(UINT64_C(0x72e5b1c904af386d),
@@ -33,44 +33,56 @@ static TOREPresentationProtectedReference TOREPresentableReference(void *caller)
 
 // 0x2e894. Class and selector references MUST be rebuilt for each lookup.
 static void TOREHookAdd(id self, SEL cmd, id presentable, id delegate, uintptr_t tierBits) {
+    static uint32_t traceCount;
+    BOOL trace=__atomic_fetch_add(&traceCount,1,__ATOMIC_RELAXED)<12;
+    if (trace) NSLog(@"[NotificationIsland] banner enter: owner=%@ presentable=%@",
+        NSStringFromClass([self class]),NSStringFromClass([presentable class]));
     void *caller = ptrauth_strip(__builtin_return_address(0), ptrauth_key_return_address);
     TOREPresentationProtectedReference ref = TOREBannerReference(caller);
     Class owner = self ? TOREPresentationOriginal_7a924(&ref) : Nil;
     if (!owner || ![self isKindOfClass:owner]) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: owner guard");
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
     ref = TOREBannerReference(caller);
     SEL expected = TOREPresentationOriginal_7a9f0(&ref);
     if (!expected || !cmd || expected != cmd) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: selector guard");
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
     ref = TOREPresentableReference(caller);
     Class presentableClass = TOREPresentationOriginal_7a924(&ref);
     if (!presentableClass || ![presentable isKindOfClass:presentableClass]) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: presentable guard expected=%@",NSStringFromClass(presentableClass));
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
     UIViewController *controller = [presentable valueForKey:@"notificationViewController"];
     id request = [controller valueForKey:@"notificationRequest"];
     if (TOREPresentationOriginal_28ec4(request)) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: request filtered");
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
     BOOL resident = TOREPresentationOriginal_29a48(request);
     // Do not acquire sharedManager before the original enabled/lease gates.
     if (!TOREIslandNotificationEnabled()) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: switch OFF");
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
     NSString *identifier = TOREIslandNonemptyString(
         [(id<TOREIslandPresentationRequest>)request notificationIdentifier]);
     if (!TOREPresentationOriginal_21370(resident ? @"resident.banner" : @"notification.banner",
                                        identifier.length ? identifier : @"banner")) {
+        if (trace) NSLog(@"[NotificationIsland] banner bypass: local event policy");
         TOREOrigAdd(self, cmd, presentable, delegate, tierBits); return;
     }
+    if (trace) NSLog(@"[NotificationIsland] banner dispatch: hasController=%d hasRequest=%d resident=%d",controller!=nil,request!=nil,resident);
     UIView *view = controller.view;
     BOOL wasHidden = view.hidden;
     view.hidden = YES;
     __block TOREIslandBannerState state = {false, false, false};
     [[TOREIslandManagerState sharedManager] showRequest:request
         notificationViewController:controller completion:^(BOOL success) {
+        if (trace) NSLog(@"[NotificationIsland] banner completion success=%d",success);
         if (TOREIslandBannerCompletion(&state, success)) view.hidden = wasHidden;
     }];
     TOREOrigAdd(self, cmd, presentable, delegate, tierBits);
@@ -131,7 +143,7 @@ static BOOL TOREHookResize(id self, SEL cmd, id action) { // 0x2fa98
     return TOREOrigResize(self, cmd, action);
 }
 static BOOL TOREHookURL(id self, SEL cmd, id application, NSURL *url) { // 0x2fb24
-    if (![[url.scheme lowercaseString] isEqualToString:@"dynamicisland"])
+    if (![[url.scheme lowercaseString] isEqualToString:@"notificationisland"])
         return TOREOrigURL(self, cmd, application, url);
     NSString *title = nil, *message = nil;
     for (NSURLQueryItem *item in [NSURLComponents componentsWithURL:url
@@ -141,13 +153,13 @@ static BOOL TOREHookURL(id self, SEL cmd, id application, NSURL *url) { // 0x2fb
     }
     // Last duplicate query item wins; an empty last value uses the fallback.
     [[TOREIslandManagerState sharedManager] showTitle:title.length ? title : @"通知"
-        message:message.length ? message : @"来自 TrollOpen"];
+        message:message.length ? message : @"来自通知上岛"];
     return YES;
 }
 
 void TOREIslandNotificationPreferencesDidChange(void) { // global block 0x325a8
     TOREIslandPreferencesChangedBody((id<TOREIslandManagerDependency>)[TOREIslandManagerState sharedManager],
-        [TOJBClass037 sharedInstance], ^BOOL(id request) {
+        [NIOrientationService sharedInstance], ^BOOL(id request) {
             return TOREPresentationOriginal_28ec4(request);
         }, ^{ TOREPresentationOriginal_21534(nil); });
 }
@@ -156,17 +168,17 @@ void TOREIslandNotificationOrientationDidChange(NSInteger orientation, double du
     (void)duration; // block 0x323f4 ignores d0, but MUST receive it with its real ABI
     TOREIslandRememberOrientation(orientation);
     dispatch_block_t update = ^{ // 0x32468
-        NSUInteger current = (NSUInteger)TOREIslandOrientation([TOJBClass037 sharedInstance]);
+        NSUInteger current = (NSUInteger)TOREIslandOrientation([NIOrientationService sharedInstance]);
         if (current - (NSUInteger)3 > (NSUInteger)1) return;
         TOREIslandManagerState *manager = [TOREIslandManagerState sharedManager];
         BOOL changed = NO;
-        if (TOREIslandDisabledInLandscape(NO, [TOJBClass037 sharedInstance]) &&
+        if (TOREIslandDisabledInLandscape(NO, [NIOrientationService sharedInstance]) &&
             manager.activeElementsByIdentifier.count) {
             [manager invalidateAllTransientElementsWithReason:
                 @"ordinary notification island disabled in SpringBoard landscape"];
             changed = YES;
         }
-        if (TOREIslandDisabledInLandscape(YES, [TOJBClass037 sharedInstance]) &&
+        if (TOREIslandDisabledInLandscape(YES, [NIOrientationService sharedInstance]) &&
             manager.persistentElementsByIdentifier.count) {
             [manager invalidateAllPersistentElementsWithReason:
                 @"persistent notification island disabled in SpringBoard landscape"];
@@ -203,7 +215,7 @@ static void TORETestCallback(CFNotificationCenterRef center, void *observer,
     NSString *message = TOREIslandNonemptyString(request[@"message"]);
     BOOL resident = [request[@"resident"] boolValue];
     NSString *identifier = TOREIslandNonemptyString(request[@"requestIdentifier"]);
-    if (resident && !identifier.length) identifier = @"trollopenjbprefs-test-notification-persistent";
+    if (resident && !identifier.length) identifier = @"notificationisland-test-notification-persistent";
     // 0x2e554 invokes the manager directly on the receiving thread; manager
     // presentation owns its main-queue dispatch. Do not double-dispatch here.
     [[TOREIslandManagerState sharedManager] showTestTitle:title.length ? title : @"通知常驻测试"
@@ -235,10 +247,13 @@ static BOOL TOREMethodABI(Class cls, SEL selector, unsigned count, BOOL booleanR
     }
     return YES;
 }
-NSUInteger TOREIslandNotificationInstalledHookCount(void) { return TOREInstalled; }
+NSUInteger TOREIslandNotificationInstalledHookCount(void) {
+    uint32_t mask=TOREInstalledMask; NSUInteger count=0;
+    while (mask) { count += mask & 1u; mask >>= 1; }
+    return count;
+}
 BOOL TOREIslandInstallNotificationHooks(void) {
     if (![[NSBundle mainBundle].bundleIdentifier isEqualToString:@"com.apple.springboard"]) return NO;
-    if (TOREInstalled) return TOREInstalled == 7;
     Class banner = NSClassFromString(@"BNContentViewController");
     Class aperture = NSClassFromString(@"SBSystemApertureViewController");
     Class springboard = NSClassFromString(@"SpringBoard");
@@ -252,23 +267,35 @@ BOOL TOREIslandInstallNotificationHooks(void) {
         {springboard, @selector(application:handleOpenURL:), (IMP)TOREHookURL, (IMP *)&TOREOrigURL, 4, YES, "@@"}
     };
     for (NSUInteger i = 0; i < 7; ++i) {
-        if (!hooks[i].cls || !TOREMethodABI(hooks[i].cls, hooks[i].sel,
-                hooks[i].argc, hooks[i].returnsBool, hooks[i].kinds)) {
-            NSLog(@"[MiniIsland] NOT installed: missing class/selector or incompatible ABI: %@ %@",
-                hooks[i].cls, NSStringFromSelector(hooks[i].sel));
-            return NO;
-        }
-    }
-    for (NSUInteger i = 0; i < 7; ++i) {
-        MSHookMessageEx(hooks[i].cls, hooks[i].sel, hooks[i].hook, hooks[i].orig);
-        if (!*hooks[i].orig) {
-            NSLog(@"[MiniIsland] FAILED partial installation (%lu/7): %@", (unsigned long)TOREInstalled,
+        uint32_t bit=(uint32_t)1u << i;
+        if (TOREInstalledMask & bit) continue;
+        Method method=hooks[i].cls ? class_getInstanceMethod(hooks[i].cls,hooks[i].sel) : NULL;
+        if (!hooks[i].cls || !method) {
+            NSLog(@"[NotificationIsland] hook %lu unavailable: class=%@ selector=%@",(unsigned long)i,
+                hooks[i].cls ? NSStringFromClass(hooks[i].cls) : @"<missing>",
                 NSStringFromSelector(hooks[i].sel));
-            return NO;
+            continue;
         }
-        ++TOREInstalled;
+        if (!TOREMethodABI(hooks[i].cls,hooks[i].sel,hooks[i].argc,
+                            hooks[i].returnsBool,hooks[i].kinds)) {
+            char encoding[128]={0}; method_getTypeEncoding(method) ? strlcpy(encoding,method_getTypeEncoding(method),sizeof(encoding)) : 0;
+            NSLog(@"[NotificationIsland] hook %lu ABI mismatch: %@ %@ type=%s",(unsigned long)i,
+                NSStringFromClass(hooks[i].cls),NSStringFromSelector(hooks[i].sel),encoding);
+            continue;
+        }
+        MSHookMessageEx(hooks[i].cls,hooks[i].sel,hooks[i].hook,hooks[i].orig);
+        if (!*hooks[i].orig) {
+            NSLog(@"[NotificationIsland] hook %lu failed: %@ %@",(unsigned long)i,
+                NSStringFromClass(hooks[i].cls),NSStringFromSelector(hooks[i].sel));
+            continue;
+        }
+        TOREInstalledMask |= bit;
+        NSLog(@"[NotificationIsland] hook %lu installed: %@ %@",(unsigned long)i,
+            NSStringFromClass(hooks[i].cls),NSStringFromSelector(hooks[i].sel));
     }
-    return TOREInstalled == 7;
+    NSLog(@"[NotificationIsland] notification hooks installed=%lu/7 mask=0x%02lx",
+        (unsigned long)TOREIslandNotificationInstalledHookCount(),(unsigned long)TOREInstalledMask);
+    return TOREInstalledMask == 0x7fu;
 }
 
 __attribute__((constructor)) static void TORENotificationConstructor(void) {
@@ -277,7 +304,7 @@ __attribute__((constructor)) static void TORENotificationConstructor(void) {
         // original observer/Logos installers were separate initializers. Apply
         // SpringBoard gating to ALL of them rather than loading into other apps.
         if (![[NSBundle mainBundle].bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
-        TOJBClass037 *orientation = [TOJBClass037 sharedInstance];
+        NIOrientationService *orientation = [NIOrientationService sharedInstance];
         if (orientation) {
             TOREIslandRememberOrientation([orientation activeInterfaceOrientation]);
             [orientation TOJBMETHOD126:@"DynamicIslandNotification"];
@@ -287,16 +314,19 @@ __attribute__((constructor)) static void TORENotificationConstructor(void) {
         }
         CFNotificationCenterRef center = CFNotificationCenterGetDarwinNotifyCenter();
         CFNotificationCenterAddObserver(center, NULL, TOREPreferencesCallback,
-            CFSTR("com.charlieleung.trollopenjbprefs-updated"), NULL,
+            CFSTR("com.local.trollopenisland.notificationisland-updated"), NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
         CFNotificationCenterAddObserver(center, NULL, TORETestCallback,
-            CFSTR("com.charlieleung.trollopenjbprefs-testNotification"), NULL,
+            CFSTR("com.local.trollopenisland.notificationisland-testNotification"), NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
         CFNotificationCenterAddObserver(center, NULL, TOREStopCallback,
-            CFSTR("com.charlieleung.trollopenjbprefs-stopPersistentNotificationTest"), NULL,
+            CFSTR("com.local.trollopenisland.notificationisland-stopPersistentNotificationTest"), NULL,
             CFNotificationSuspensionBehaviorDeliverImmediately);
-        if (!TOREIslandInstallNotificationHooks())
-            NSLog(@"[MiniIsland] notification entry FAILED; installed=%lu/7", (unsigned long)TOREInstalled);
-        else NSLog(@"[MiniIsland] notification entry installed: 7/7");
+        BOOL complete=TOREIslandInstallNotificationHooks();
+        NSUInteger installed=TOREIslandNotificationInstalledHookCount();
+        if (!complete)
+            NSLog(@"[NotificationIsland] notification entry partial; installed=%lu/7 mask=0x%02x",
+                (unsigned long)installed,TOREInstalledMask);
+        else NSLog(@"[NotificationIsland] notification entry installed: 7/7");
     }
 }

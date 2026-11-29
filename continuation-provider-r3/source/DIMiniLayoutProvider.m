@@ -4,7 +4,7 @@
 
 // Diagnostics-only formatting/logging is omitted in r3. Business getters/setters,
 // view mutations, constraints, rebinding and ordering below come from original IMPs.
-@implementation DIMiniLayoutProvider
+@implementation NILayoutProvider
 @synthesize actionContentViewProvider=_actionContentViewProvider;
 @synthesize leadingContentViewProvider=_leadingContentViewProvider;
 @synthesize minimalContentViewProvider=_minimalContentViewProvider;
@@ -34,13 +34,13 @@
     self=[super init];
     if (self) {
         _style=style; _nativeLeadingView=view;
-        _notificationView=[[DIMiniNotificationView alloc] initWithStyle:style icon:icon appName:name time:time title:title message:message];
+        _notificationView=[[NINotificationView alloc] initWithStyle:style icon:icon appName:name time:time title:title message:message];
         UIView *normal=_notificationView ?: _nativeLeadingView;
-        self.normalViewProvider=[[DIMiniViewProvider alloc] initWithView:normal];
+        self.normalViewProvider=[[NIViewProvider alloc] initWithView:normal];
         CGSize size=[_notificationView intrinsicContentSize];
         _notificationView.frame=(CGRect){CGPointZero,size};
-        self.runtimeLeadingView=[[DIMiniRuntimeLeadingView alloc] initWithIcon:icon];
-        self.runtimeTrailingView=[DIMiniRuntimeTrailingView new];
+        self.runtimeLeadingView=[[NIRuntimeLeadingView alloc] initWithIcon:icon];
+        self.runtimeTrailingView=[NIRuntimeTrailingView new];
         self.runtimeMinimalView=[[UIImageView alloc] initWithImage:TOREProviderRuntimeIcon(icon)];
         self.runtimeMinimalView.frame=CGRectMake(0,0,24,24);
         self.runtimeMinimalView.translatesAutoresizingMaskIntoConstraints=NO;
@@ -55,9 +55,9 @@
         self.runtimeDetachedMinimalView.layer.cornerRadius=8;
         self.runtimeDetachedMinimalView.clipsToBounds=YES;
         self.runtimeDetachedMinimalView.accessibilityIdentifier=@"MiniIsland.notification.resident.detachedMinimal";
-        self.runtimeLeadingProvider=[[DIMiniViewProvider alloc] initWithView:self.runtimeLeadingView];
-        self.runtimeMinimalProvider=[[DIMiniViewProvider alloc] initWithView:self.runtimeMinimalView];
-        self.runtimeTrailingProvider=[[DIMiniViewProvider alloc] initWithView:self.runtimeTrailingView];
+        self.runtimeLeadingProvider=[[NIViewProvider alloc] initWithView:self.runtimeLeadingView];
+        self.runtimeMinimalProvider=[[NIViewProvider alloc] initWithView:self.runtimeMinimalView];
+        self.runtimeTrailingProvider=[[NIViewProvider alloc] initWithView:self.runtimeTrailingView];
         self.leadingContentViewProvider=self.normalViewProvider;
         self.primaryContentViewProvider=self.normalViewProvider;
         self.minimalContentViewProvider=self.normalViewProvider;
@@ -93,8 +93,8 @@
     [self.notificationView setResidentLayout:state count:count animated:NO];
     if (state) {
         [self.runtimeTrailingView updateCount:count];
-        DIMiniViewProvider *old=self.runtimeTrailingProvider;
-        DIMiniViewProvider *replacement=[[DIMiniViewProvider alloc] initWithView:self.runtimeTrailingView];
+        NIViewProvider *old=self.runtimeTrailingProvider;
+        NIViewProvider *replacement=[[NIViewProvider alloc] initWithView:self.runtimeTrailingView];
         replacement.element=old.element;
         self.runtimeTrailingProvider=replacement; // always rebind, not an identity-preserving update
         self.leadingContentViewProvider=self.runtimeLeadingProvider;

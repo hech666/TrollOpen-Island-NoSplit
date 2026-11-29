@@ -7,7 +7,7 @@ make = (root/'Makefile').read_text()
 dirs = re.search(r'^TORE_COMPONENT_DIRS\s*=\s*(.+)$', make, re.M)[1].split()
 priority = {'TOREIslandOriginalResolver.m', 'TOREIslandOriginalPolicy.m', 'TOREIslandOriginalCoreFlow.m', 'TOREIslandLyricsPolicy.m'}
 units = sorted((p for d in dirs for p in (root/d).glob('*') if p.suffix in ('.m','.mm')), key=lambda p: (p.name not in priority, str(p)))
-base = [compiler,'-target','arm64e-apple-ios16.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-fexceptions','-fobjc-exceptions','-fobjc-arc-exceptions','-Wall','-Wextra','-Werror','-Wno-unused-parameter', '-DTOREIslandManagerState=DIMiniIslandManager', '-DTORE_ELEMENT_LAYOUT_PROVIDER_HEADER="DIMiniLayoutProvider.h"','-DTOJBRLyricsLabel=DILyricsDoubleScrollLabel']
+base = [compiler,'-target','arm64e-apple-ios16.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-fexceptions','-fobjc-exceptions','-fobjc-arc-exceptions','-Wall','-Wextra','-Werror','-Wno-unused-parameter', '-DTOREIslandManagerState=NIIslandManager', '-DTORE_ELEMENT_LAYOUT_PROVIDER_HEADER="DIMiniLayoutProvider.h"','-DTOJBRLyricsLabel=NILyricsLabel']
 base += ['-I'+str(root/d) for d in dirs]
 out = root/'standalone-validation'
 out.mkdir(exist_ok=True)

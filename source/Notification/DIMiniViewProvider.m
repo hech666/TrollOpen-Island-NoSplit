@@ -1,6 +1,6 @@
 #import "DIMiniViewProvider.h"
 
-NSString * const DIMiniConfirmedClientIdentifier = @"com.charlieleung.trollopenjb.miniisland"; // CFString 0x1308b0
+NSString * const DIMiniConfirmedClientIdentifier = @"com.local.trollopenisland.notificationisland.client"; // CFString 0x1308b0
 NSString * const DIMiniConfirmedLeadingAccessibilityIdentifier = @"MiniIsland.notification.resident.leading";
 NSString * const DIMiniConfirmedTrailingAccessibilityIdentifier = @"MiniIsland.notification.resident.trailing";
 
@@ -32,7 +32,7 @@ void TOREProviderDiagnostic(NSString *event, NSDictionary *fields) {
           timestamp, (int)mainThread, event ?: @"<unknown>", fields ?: @{});
 }
 
-@implementation DIMiniIdentifier
+@implementation NIIdentifier
 @synthesize clientIdentifier = _clientIdentifier, elementIdentifier = _elementIdentifier;
 // 0x12edc, copy ownership also confirmed by the setters at 0x12fac and 0x12fbc.
 - (instancetype)initWithElementIdentifier:(NSString *)identifier {
@@ -45,7 +45,7 @@ void TOREProviderDiagnostic(NSString *event, NSDictionary *fields) {
 // 0x12fa4..0x12fc4: synthesized nonatomic copy accessors and ARC cleanup.
 @end
 
-@implementation DIMiniViewProvider
+@implementation NIViewProvider
 @synthesize element = _element, contentContainer = _contentContainer, view = _view;
 // 0x13008: super init followed by a strong-store into the view ivar.
 - (instancetype)initWithView:(UIView *)view {

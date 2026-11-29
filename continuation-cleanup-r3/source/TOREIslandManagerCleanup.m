@@ -69,7 +69,7 @@ static BOOL TORECleanupRequestsMatch(id left, id right) {
         key = [[elements allKeysForObject:element] firstObject];
     }
     if (![key length]) {
-        NSLog(@"[MiniIsland] could not find persistent assertion for element=%@ reason=%@", element, reason);
+        NSLog(@"[NotificationIsland] could not find persistent assertion for element=%@ reason=%@", element, reason);
         return;
     }
     id assertion = assertions[key];

@@ -3,10 +3,10 @@
 #include <float.h>
 #include <math.h>
 
-@implementation TOJBRLyricsWeakReference
+@implementation NILyricsWeakReference
 @end
 
-@implementation TOJBRLyricsLabel
+@implementation NILyricsLabel
 @synthesize text=_text, font=_font, textColor=_textColor, textAlignment=_textAlignment;
 @synthesize scrollSpeed=_scrollSpeed, scrolltotrail=_scrolltotrail;
 @synthesize animationDuration=_animationDuration, isAnimating=_isAnimating;

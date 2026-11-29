@@ -91,7 +91,7 @@ BOOL TOREPresentationOriginal_28ec4(id request) {
 // 0x29ae8: allValues array itself, NOT an added copy; first match only.
 // Pure begin/end diagnostics are intentionally omitted. No main-queue dispatch.
 - (void)invalidateTestResident {
-    NSString *testIdentifier = @"trollopenjbprefs-test-notification-persistent";
+    NSString *testIdentifier = @"notificationisland-test-notification-persistent";
     id group = TOREPresentationOriginal_29fa4(nil, testIdentifier);
     id matched = nil;
     for (id<TORERemainingElement> element in [self.persistentElementsByIdentifier allValues]) {

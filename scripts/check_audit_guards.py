@@ -6,7 +6,7 @@ original = Path.read_text
 cases = [
     ('identity query', 'continuation-resolver-r4/source/TOREIslandOriginalResolver.m', None, '\nMGCopyAnswer(@"UniqueDeviceID");\n'),
     ('MAC engine', 'continuation-policy-r4/source/TOREIslandOriginalPolicy.m', None, '\nCCHmacInit();\n'),
-    ('guessed class', 'continuation-resolver-r4/source/TOREIslandOriginalResolver.m', '@"DILyricsDoubleScrollLabel"', '@"UIView"'),
+    ('guessed class', 'continuation-resolver-r4/source/TOREIslandOriginalResolver.m', '@"NILyricsLabel"', '@"UIView"'),
     ('wrong reference words', 'continuation-resolver-r4/source/TOREIslandOriginalResolver.m', 'd2a41e7b90c35618:', 'd2a41e7b90c35619:'),
     ('forced feature enable', 'continuation-policy-r4/source/TOREIslandOriginalPolicy.m', 'TOREIslandNotificationEnabled()', 'YES'),
 ]

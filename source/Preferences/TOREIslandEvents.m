@@ -2,7 +2,7 @@
 #import "TOREIslandPreferences.h"
 #import <CoreFoundation/CoreFoundation.h>
 
-NSString *const TOREPreferencesDomain = @"com.charlieleung.trollopenjbprefs";
+NSString *const TOREPreferencesDomain = @"com.local.trollopenisland.notificationisland";
 NSString *const TOREBlockedEventsKey = @"TOJBNotificationIslandBlockedEvents";
 
 // 0x77b0 dispatch_once accessor; 0x7da0 block. Order is intentional.

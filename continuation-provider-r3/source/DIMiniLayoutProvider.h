@@ -13,7 +13,7 @@
 - (id)trailingContentViewProvider;
 @end
 
-@interface DIMiniLayoutProvider : NSObject <SBUISystemApertureContentProviding> {
+@interface NILayoutProvider : NSObject <SBUISystemApertureContentProviding> {
     BOOL _layoutConstraintsInstalled;
     BOOL _minimalPresentationActive;
     id<SBUISystemApertureContentViewProviding> _actionContentViewProvider;
@@ -22,19 +22,19 @@
     id<SBUISystemApertureContentViewProviding> _primaryContentViewProvider;
     id<SBUISystemApertureContentViewProviding> _secondaryContentViewProvider;
     id<SBUISystemApertureContentViewProviding> _trailingContentViewProvider;
-    DIMiniNotificationView *_notificationView;
+    NINotificationView *_notificationView;
     UIView *_nativeLeadingView;
     long long _style;
     __weak UIView *_layoutContainer;
     NSArray *_notificationViewConstraints;
-    DIMiniRuntimeLeadingView *_runtimeLeadingView;
+    NIRuntimeLeadingView *_runtimeLeadingView;
     UIImageView *_runtimeMinimalView;
     UIImageView *_runtimeDetachedMinimalView;
-    DIMiniRuntimeTrailingView *_runtimeTrailingView;
-    DIMiniViewProvider *_normalViewProvider;
-    DIMiniViewProvider *_runtimeLeadingProvider;
-    DIMiniViewProvider *_runtimeMinimalProvider;
-    DIMiniViewProvider *_runtimeTrailingProvider;
+    NIRuntimeTrailingView *_runtimeTrailingView;
+    NIViewProvider *_normalViewProvider;
+    NIViewProvider *_runtimeLeadingProvider;
+    NIViewProvider *_runtimeMinimalProvider;
+    NIViewProvider *_runtimeTrailingProvider;
     double _residentStableContainerWidth;
 }
 @property(nonatomic,strong) id<SBUISystemApertureContentViewProviding> actionContentViewProvider;
@@ -43,20 +43,20 @@
 @property(nonatomic,strong) id<SBUISystemApertureContentViewProviding> primaryContentViewProvider;
 @property(nonatomic,strong) id<SBUISystemApertureContentViewProviding> secondaryContentViewProvider;
 @property(nonatomic,strong) id<SBUISystemApertureContentViewProviding> trailingContentViewProvider;
-@property(nonatomic,strong) DIMiniNotificationView *notificationView;
+@property(nonatomic,strong) NINotificationView *notificationView;
 @property(nonatomic,strong) UIView *nativeLeadingView;
 @property(nonatomic) long long style;
 @property(nonatomic,weak) UIView *layoutContainer;
 @property(nonatomic) BOOL layoutConstraintsInstalled;
 @property(nonatomic,strong) NSArray *notificationViewConstraints;
-@property(nonatomic,strong) DIMiniRuntimeLeadingView *runtimeLeadingView;
+@property(nonatomic,strong) NIRuntimeLeadingView *runtimeLeadingView;
 @property(nonatomic,strong) UIImageView *runtimeMinimalView;
 @property(nonatomic,strong) UIImageView *runtimeDetachedMinimalView;
-@property(nonatomic,strong) DIMiniRuntimeTrailingView *runtimeTrailingView;
-@property(nonatomic,strong) DIMiniViewProvider *normalViewProvider;
-@property(nonatomic,strong) DIMiniViewProvider *runtimeLeadingProvider;
-@property(nonatomic,strong) DIMiniViewProvider *runtimeMinimalProvider;
-@property(nonatomic,strong) DIMiniViewProvider *runtimeTrailingProvider;
+@property(nonatomic,strong) NIRuntimeTrailingView *runtimeTrailingView;
+@property(nonatomic,strong) NIViewProvider *normalViewProvider;
+@property(nonatomic,strong) NIViewProvider *runtimeLeadingProvider;
+@property(nonatomic,strong) NIViewProvider *runtimeMinimalProvider;
+@property(nonatomic,strong) NIViewProvider *runtimeTrailingProvider;
 @property(nonatomic) BOOL minimalPresentationActive;
 @property(nonatomic) double residentStableContainerWidth;
 - (id)initWithStyle:(long long)style icon:(id)icon appName:(id)name time:(id)time title:(id)title message:(id)message;

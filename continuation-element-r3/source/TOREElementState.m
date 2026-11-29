@@ -7,7 +7,7 @@ static BOOL TOREActivityHostCapable(id host) { // 0x1f7d0
 static BOOL TOREAlertHostCapable(id host) { // 0x1f848
     return host && [host respondsToSelector:NSSelectorFromString(@"alertAssertion")];
 }
-@implementation DIMiniElement (TOREState)
+@implementation NIIslandElement (TOREState)
 - (void)setElementHost:(id)host { // 0x1f694
     id oldHost = _miniElementHost;
     _miniElementHost = host;
@@ -50,7 +50,7 @@ static BOOL TOREAlertHostCapable(id host) { // 0x1f848
     _miniResidentLayout = YES;
     _miniLayoutMode = 2;
     id provider = _miniContentProvider;
-    if ([provider isKindOfClass:[DIMiniLayoutProvider class]]) {
+    if ([provider isKindOfClass:[NILayoutProvider class]]) {
         long long count = TOREOriginal_01fc80([self notificationRequest]);
         [provider setResidentLayoutState:YES count:count];
         [self requestResidentLayoutRefresh];

@@ -1,7 +1,7 @@
 #pragma once
 #import "TOREElementOriginalDependencies.h"
 // Original class 0x152db0; superclass is an IMPORT, not NSObject.
-@interface DIMiniElement : SBSystemApertureProvidedContentElement <UIGestureRecognizerDelegate> {
+@interface NIIslandElement : SBSystemApertureProvidedContentElement <UIGestureRecognizerDelegate> {
 @protected
     long long _miniLayoutMode; // original +0x8
     id _miniElementHost; // original +0x10
@@ -49,7 +49,7 @@
  * allows the reconstructed storage/initialization unit to compile without
  * suppressing -Wincomplete-implementation or inventing method bodies.
  */
-@interface DIMiniElement (TOREOriginalDeclaredMessages)
+@interface NIIslandElement (TOREOriginalDeclaredMessages)
 - (void)setResident:(BOOL)arg0;
 - (BOOL)hasAlertBehavior;
 - (BOOL)isMinimalPresentationPossible;

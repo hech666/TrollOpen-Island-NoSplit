@@ -23,7 +23,7 @@ extern void TOREOriginal_021534(id element); // not assumed diagnostic
 
 /* These declarations describe the external imported class and private messages
  * for compile-only use; NO implementation of the SystemAperture backend exists
- * here. DIMiniElement's superclass import IS this exact original class symbol.
+ * here. NIIslandElement's superclass import IS this exact original class symbol.
  * The superclass of this imported external class is not established by our dylib.
  */
 #ifndef TORE_ELEMENT_EXTERNAL_BASE_HEADER
@@ -78,14 +78,14 @@ __attribute__((objc_root_class))
 @end
 
 #ifndef TORE_ELEMENT_LAYOUT_PROVIDER_HEADER
-@interface DIMiniLayoutProvider : NSObject
+@interface NILayoutProvider : NSObject
 - (id)initWithStyle:(long long)style icon:(id)icon appName:(id)appName time:(id)time title:(id)title message:(id)message nativeLeadingView:(id)view;
 @end
 #else
 #import TORE_ELEMENT_LAYOUT_PROVIDER_HEADER
 #endif
 
-@interface DIMiniIslandManager : NSObject
+@interface NIIslandManager : NSObject
 + (id)sharedManager;
 - (void)invalidateElement:(id)element reason:(NSString *)reason;
 @end

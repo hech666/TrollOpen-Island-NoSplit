@@ -20,7 +20,7 @@ FOUNDATION_EXPORT NSString * const DIMiniConfirmedClientIdentifier;
 FOUNDATION_EXPORT NSString * const DIMiniConfirmedLeadingAccessibilityIdentifier;
 FOUNDATION_EXPORT NSString * const DIMiniConfirmedTrailingAccessibilityIdentifier;
 
-@interface DIMiniIdentifier : NSObject <SAElementIdentifying> {
+@interface NIIdentifier : NSObject <SAElementIdentifying> {
     NSString *_clientIdentifier;
     NSString *_elementIdentifier;
 }
@@ -29,7 +29,7 @@ FOUNDATION_EXPORT NSString * const DIMiniConfirmedTrailingAccessibilityIdentifie
 - (instancetype)initWithElementIdentifier:(NSString *)identifier;
 @end
 
-@interface DIMiniViewProvider : NSObject <SBUISystemApertureContentViewProviding> {
+@interface NIViewProvider : NSObject <SBUISystemApertureContentViewProviding> {
     __weak id _element;
     id _contentContainer;
     UIView *_view;

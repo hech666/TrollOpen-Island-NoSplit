@@ -5,15 +5,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh-Hans</string>
 	<key>CFBundleDisplayName</key>
-	<string>灵动岛（无分屏）</string>
+	<string>通知上岛</string>
 	<key>CFBundleExecutable</key>
-	<string>TrollOpenIslandNoSplitPrefs</string>
+	<string>NotificationIslandPrefs</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.local.trollopenisland.nosplit.prefs</string>
+	<string>com.local.trollopenisland.notificationisland.prefs</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>TrollOpenIslandNoSplitPrefs</string>
+	<string>通知上岛</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>

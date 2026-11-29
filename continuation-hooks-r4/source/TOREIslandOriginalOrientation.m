@@ -7,7 +7,7 @@
 extern const char *jbroot(const char *path);
 
 static NSArray<NSString *> *TORESharedStatePaths(void) { // 0x4753c
-    const char *rooted = jbroot("/var/mobile/TrollOpenJB/shared_state.plist");
+    const char *rooted = jbroot("/var/mobile/NotificationIsland/shared_state.plist");
     NSString *path = (rooted && rooted[0]) ? [NSString stringWithUTF8String:rooted] : nil;
     return path.length ? @[path] : @[];
 }
@@ -61,9 +61,9 @@ static void TOREWriteLandscapeState(BOOL landscape) {
 - (long long)activeInterfaceOrientation;
 @end
 
-@implementation TOJBClass037
+@implementation NIOrientationService
 + (instancetype)sharedInstance { // 0x39340, block 0x393e0
-    static TOJBClass037 *instance;
+    static NIOrientationService *instance;
     static dispatch_once_t once;
     dispatch_once(&once, ^{ instance = [[self alloc] init]; });
     return instance;

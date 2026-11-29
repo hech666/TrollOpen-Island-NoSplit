@@ -1,4 +1,4 @@
-name: Build Island NoSplit
+name: Build NotificationIsland
 on:
   workflow_dispatch:
 permissions:
@@ -47,13 +47,17 @@ jobs:
           cp -R .sdk-source/iPhoneOS16.5.sdk "$THEOS/sdks/"
           echo "$THEOS/bin" >> "$GITHUB_PATH"
           python3 - <<'PY'
-          import json, os, pathlib, subprocess
+          import json, os, pathlib, subprocess, plistlib
           sdk=pathlib.Path(os.environ['THEOS'])/'sdks/iPhoneOS16.5.sdk'
           print('SDK METADATA:', (sdk/'SDKSettings.json').read_text()[:1000])
           root=pathlib.Path('.')
           control=root/'control'
           lines=control.read_text().splitlines()
           control.write_text('\n'.join('Version: 5.2.0-'+os.environ['GITHUB_RUN_NUMBER'] if x.startswith('Version:') else x for x in lines)+'\n')
+          info=root/'Prefs/Info.plist'
+          data=plistlib.loads(info.read_bytes())
+          data['CFBundleVersion']=data['CFBundleShortVersionString']='5.2.0-'+os.environ['GITHUB_RUN_NUMBER']
+          info.write_bytes(plistlib.dumps(data,sort_keys=False))
           PY
       - name: Build complete native arm64e package and verify
         run: |
@@ -62,7 +66,7 @@ jobs:
       - name: Upload package and verification
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: TrollOpen-Island-NoSplit-arm64e-${{ github.run_number }}
+          name: NotificationIsland-arm64e-${{ github.run_number }}
           path: |
             packages/*.deb
             PACKAGE-VERIFICATION.json

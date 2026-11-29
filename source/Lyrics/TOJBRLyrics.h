@@ -3,11 +3,11 @@
 NS_ASSUME_NONNULL_BEGIN
 // Independent semantic reconstruction, not the original buildable project.
 // Original ARM64E VAs and unresolved/native-policy boundaries are in LYRICS-REPORT.md.
-@interface TOJBRLyricsWeakReference : NSObject
+@interface NILyricsWeakReference : NSObject
 @property(nonatomic, weak, nullable) id value; // DILyricsWeakReference 0x32c90/32cbc/32cc8
 @end
 
-@interface TOJBRLyricsLabel : UIView {
+@interface NILyricsLabel : UIView {
 @private
     UILabel *_textLabel;
     NSString *_Nullable _text;
@@ -44,7 +44,7 @@ typedef struct {
     CGFloat fontSize, width, offsetY, height;
 } TOJBRLyricsSettings;
 FOUNDATION_EXPORT TOJBRLyricsSettings TOJBRLyricsReadSettings(void);
-FOUNDATION_EXPORT CGRect TOJBRLyricsLabelFrame(CGRect hostBounds, TOJBRLyricsSettings s);
+FOUNDATION_EXPORT CGRect NILyricsLabelFrame(CGRect hostBounds, TOJBRLyricsSettings s);
 FOUNDATION_EXPORT UIEdgeInsets TOJBRLyricsOutsets(UIEdgeInsets original, TOJBRLyricsSettings s);
 FOUNDATION_EXPORT NSString *_Nullable TOJBRLyricsExtract(id _Nullable value);
 FOUNDATION_EXPORT NSString *_Nullable TOJBRLyricsFindDictionaryText(id _Nullable dictionary);
@@ -58,7 +58,7 @@ typedef NS_ENUM(NSUInteger, TOJBRLyricsEffect) {
 // "commit" abstracts the unresolved 0x7c928 + 0x7cd4c acceptance/length stage.
 typedef BOOL (^TOJBRLyricsAuthorization)(NSString *operation, NSString *context,
                                       NSUInteger *maximumLength);
-@interface TOJBRLyricsState : NSObject
+@interface NILyricsState : NSObject
 @property(nonatomic, readonly, copy, nullable) NSString *text;
 - (instancetype)initWithAuthorization:(nullable TOJBRLyricsAuthorization)authorization;
 - (TOJBRLyricsEffect)consumeNotificationUserInfo:(nullable id)userInfo;
@@ -67,9 +67,9 @@ typedef BOOL (^TOJBRLyricsAuthorization)(NSString *operation, NSString *context,
 
 // Explicit host adapter. No constructor, MSHookMessageEx, native class substitution,
 // protected selector resolver, original dylib loading, authorization or UDID bypass.
-@interface TOJBRLyricsAdapter : NSObject
-@property(nonatomic, readonly) TOJBRLyricsState *state;
-@property(nonatomic, readonly) TOJBRLyricsLabel *label;
+@interface NILyricsAdapter : NSObject
+@property(nonatomic, readonly) NILyricsState *state;
+@property(nonatomic, readonly) NILyricsLabel *label;
 - (instancetype)initWithAuthorization:(nullable TOJBRLyricsAuthorization)authorization;
 - (void)start; // Local lyrics/prefs notifications; MR polling only in a SpringBoard process.
 - (void)stop;

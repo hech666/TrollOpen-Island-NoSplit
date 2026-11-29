@@ -10,14 +10,10 @@ static id First(NSArray<NSUserDefaults *> *stores, NSArray<NSString *> *keys) {
     return nil;
 }
 static NSArray<NSUserDefaults *> *Stores(BOOL compatibility) {
-    NSMutableArray *a=[NSMutableArray array];
-    NSUserDefaults *d=[[NSUserDefaults alloc] initWithSuiteName:@"com.charlieleung.trollopenjbprefs"];
-    if (d) [a addObject:d];
-    if (compatibility) {
-        d=[[NSUserDefaults alloc] initWithSuiteName:@"com.xybp888.ApertureInSB"];
-        if (d) [a addObject:d];
-    }
-    [a addObject:NSUserDefaults.standardUserDefaults]; return a;
+    (void)compatibility;
+    // Independent suite: never inherit TrollOpen/ApertureInSB settings.
+    NSUserDefaults *d=[[NSUserDefaults alloc] initWithSuiteName:@"com.local.trollopenisland.notificationisland"];
+    return d ? @[d] : @[];
 }
 static double Number(NSArray *stores, NSArray *keys, double fallback) {
     id v=First(stores,keys); return [v respondsToSelector:@selector(doubleValue)]?[v doubleValue]:fallback;
@@ -28,7 +24,7 @@ static double Clamp(double x, double lo, double hi) { return fmin(hi,fmax(lo,x))
 TOJBRLyricsSettings TOJBRLyricsReadSettings(void) {
     TOJBRLyricsSettings s={};
     id enabled=First(Stores(NO),@[@"LyricsEnabled",@"isEnableShowLyrics"]);
-    s.enabled=enabled?[enabled boolValue]:YES;
+    s.enabled=enabled?[enabled boolValue]:NO;
     NSArray *stores=Stores(YES);
     s.scrollSpeed=(float)(5.0*Clamp(Number(stores,@[@"LyricsScrollSpeed",@"aplyrispeed"],16),4,40));
     s.fontSize=Clamp(Number(stores,@[@"LyricsFontSize",@"aplyrifont"],13),8,48);
@@ -43,7 +39,7 @@ TOJBRLyricsSettings TOJBRLyricsReadSettings(void) {
     return s;
 }
 // 0x3672c: fixed-height single lyric line, bottom anchored, not vertically centered.
-CGRect TOJBRLyricsLabelFrame(CGRect bounds, TOJBRLyricsSettings s) {
+CGRect NILyricsLabelFrame(CGRect bounds, TOJBRLyricsSettings s) {
     CGFloat h=fmax(14,ceil(s.fontSize+2));
     return CGRectMake((CGRectGetWidth(bounds)-s.width)*0.5,
                       CGRectGetHeight(bounds)-h+s.offsetY,s.width,h);
@@ -95,7 +91,7 @@ static NSString *MRField(NSDictionary *d, const char *symbol, NSString *fallback
     return TOJBRLyricsExtract(d[key]);
 }
 
-@implementation TOJBRLyricsState {
+@implementation NILyricsState {
     TOJBRLyricsAuthorization _authorization;
     NSString *_text, *_identity, *_previousTitle, *_previousArtist, *_selectedChannel;
     NSUInteger _emptyResponses;

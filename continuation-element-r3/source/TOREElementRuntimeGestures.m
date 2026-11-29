@@ -4,7 +4,7 @@
  * This is Element's HOST recognizer, not the notification view's recognizer:
  * cancelsTouchesInView is YES and simultaneous recognition is NO here.
  */
-@implementation DIMiniElement (TORERuntimeGestures)
+@implementation NIIslandElement (TORERuntimeGestures)
 - (void)installRuntimeLongPressOnHostView:(id)view { // 0x20694..0x20ae0
     if (![self isResidentLayout]) {
         if (!view || !_miniResidentLayoutManuallyExpanded) return;

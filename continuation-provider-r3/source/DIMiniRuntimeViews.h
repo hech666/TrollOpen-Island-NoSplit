@@ -3,7 +3,7 @@
 // Original shared image helper 0x17f18..0x180ec (renamed, not a new behavior).
 FOUNDATION_EXPORT UIImage *TOREProviderRuntimeIcon(UIImage *image);
 
-@interface DIMiniRuntimeLeadingView : UIView {
+@interface NIRuntimeLeadingView : UIView {
     UIImageView *_iconView;
     void (^_interactionHandler)(long long);
     UITapGestureRecognizer *_tapGestureRecognizer;
@@ -18,7 +18,7 @@ FOUNDATION_EXPORT UIImage *TOREProviderRuntimeIcon(UIImage *image);
 - (CGSize)intrinsicContentSize;
 @end
 
-@interface DIMiniRuntimeTrailingView : UIView {
+@interface NIRuntimeTrailingView : UIView {
     UILabel *_countLabel;
     UILabel *_messageLabel;
     void (^_interactionHandler)(long long);

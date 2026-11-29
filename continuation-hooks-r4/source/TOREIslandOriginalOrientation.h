@@ -2,7 +2,7 @@
 #define TORE_ISLAND_ORIGINAL_ORIENTATION_H
 #import <Foundation/Foundation.h>
 #import <dispatch/dispatch.h>
-/* Original TOJBClass037, class_t 0x152f40; NOT a made-up dependency.
+/* Original NIOrientationService, class_t 0x152f40; NOT a made-up dependency.
  * This module supplies its real implementation. Constructor selectors are
  * handler removal/registration, not authorization BOOL-returning methods. */
 typedef void (^TOREIslandOriginalOrientationHandler)(NSInteger orientation, double duration);
@@ -13,7 +13,7 @@ typedef void (^TOREIslandOriginalOrientationHandler)(NSInteger orientation, doub
                                         fromOrientation:(long long)oldOrientation;
 - (void)activeInterfaceOrientationWillChangeToOrientation:(long long)orientation;
 @end
-@interface TOJBClass037 : NSObject <SBUIActiveOrientationObserver> {
+@interface NIOrientationService : NSObject <SBUIActiveOrientationObserver> {
     NSMutableDictionary *_handlers; // 0x08
     BOOL _registeredAsObserver;     // 0x10
 }

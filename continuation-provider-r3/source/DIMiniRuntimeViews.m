@@ -22,7 +22,7 @@ UIImage *TOREProviderRuntimeIcon(UIImage *image) {
     return result ?: image;
 }
 
-@implementation DIMiniRuntimeLeadingView
+@implementation NIRuntimeLeadingView
 // 17a88..17f18. Initial/intrinsic size is 185 x 36.3, not the icon's size.
 - (id)initWithIcon:(id)icon {
     self=[super initWithFrame:CGRectMake(0,0,185.0,36.3)];
@@ -76,7 +76,7 @@ UIImage *TOREProviderRuntimeIcon(UIImage *image) {
 - (CGSize)intrinsicContentSize { return CGSizeMake(185.0,36.3); } //18828
 @end
 
-@implementation DIMiniRuntimeTrailingView
+@implementation NIRuntimeTrailingView
 // 188b8..19148. Literal labels and vertical split are preserved, not redesigned.
 - (id)init {
     self=[super initWithFrame:CGRectMake(0,5.0,38.0,26.0)];

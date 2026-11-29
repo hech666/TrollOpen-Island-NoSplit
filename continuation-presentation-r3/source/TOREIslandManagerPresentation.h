@@ -39,8 +39,8 @@ typedef void (^TOREIslandPresentationCompletion)(BOOL success);
 /* Strong references to REAL original class symbols. Declaration-only aliases;
  * no fabricated superclass declaration and no replacement runtime class.
  */
-extern const char TOREOriginalDIMiniElementSymbol __asm("_OBJC_CLASS_$_DIMiniElement");
-extern const char TOREOriginalDIMiniIdentifierSymbol __asm("_OBJC_CLASS_$_DIMiniIdentifier");
+extern const char TOREOriginalNIIslandElementSymbol __asm("_OBJC_CLASS_$_NIIslandElement");
+extern const char TOREOriginalNIIdentifierSymbol __asm("_OBJC_CLASS_$_NIIdentifier");
 
 /* Address labels below are not claims of original exported symbol names.
  * All unresolved interfaces are mandatory, never weak or success stubs.

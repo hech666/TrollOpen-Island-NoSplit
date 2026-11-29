@@ -12,7 +12,7 @@ extern id TOREOriginal_030358(NSString *preferenceKey);
 extern void TOREProviderDiagnostic(NSString *event, NSDictionary *fields);
 extern NSString *TOREViewDescription(id object);
 
-/* Confirmed classref151e60 -> class152f40 -> ro145c10 name TOJBClass037.
+/* Confirmed classref151e60 -> class152f40 -> ro145c10 name NIOrientationService.
  * Import the real hook module class; never redefine it or dynamically hide a
  * missing custom class. Its original getter3a010 registers an observer first.
  */
@@ -53,7 +53,7 @@ id TORECleanupOriginal_31c68(void) {
 }
 
 long long TOREPresentationOriginal_322d0(void) {
-    id service = [TOJBClass037 sharedInstance];
+    id service = [NIOrientationService sharedInstance];
     SEL selector = NSSelectorFromString(@"activeInterfaceOrientation");
     if (service && [service respondsToSelector:selector]) {
         long long value = ((long long (*)(id, SEL))objc_msgSend)(service, selector);
@@ -125,7 +125,7 @@ void TOREIslandOriginalElementDiagnostic_0x1d8a4(NSString *event, id element, NS
     NSMutableDictionary *details = [NSMutableDictionary dictionary];
     if (element) {
         id firstProvider = SupportObject(element, @"miniContentProvider");
-        id provider = [firstProvider isKindOfClass:[DIMiniLayoutProvider class]]
+        id provider = [firstProvider isKindOfClass:[NILayoutProvider class]]
             ? SupportObject(element, @"miniContentProvider") : nil;
         details[@"element"] = [NSString stringWithFormat:@"%p", (__bridge void *)element];
         details[@"key"] = SupportObject(element, @"residentKey") ?: @"<nil>";

@@ -94,7 +94,7 @@ expected_records = {
     214: ('SBSystemApertureSceneElement', '_frameInSceneContainerForView:'),
     215: ('SBSystemApertureSceneElement', 'preferredEdgeOutsetsForLayoutMode:suggestedOutsets:maximumOutsets:'),
     216: ('SBSystemApertureSceneElement', 'setLayoutMode:reason:'),
-    217: ('DILyricsDoubleScrollLabel', 'setText:'), 218: ('SAUIElementView', 'setNeedsLayout'),
+    217: ('NILyricsLabel', 'setText:'), 218: ('SAUIElementView', 'setNeedsLayout'),
     219: ('BNContentViewController', '_addPresentable:withTransitioningDelegate:incrementingTier:'),
     220: ('SBNotificationPresentableViewController', '_dismissPresentable:withReason:animated:userInfo:'),
     221: ('SBSystemApertureViewController', 'viewWillAppear:'),
