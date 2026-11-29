@@ -19,19 +19,7 @@ with tempfile.TemporaryDirectory()as t:
  registration=plistlib.loads(registrations[0].read_bytes())['entry']
  assert registration.get('label')=='通知上岛' and registration.get('bundle')=='NotificationIslandPrefs',registration
  assert not any(x.name=='com.local.trollopenisland.nosplit.plist' for x in data)
- def class_names(b):
-  count=struct.unpack_from('<I',b,16)[0];offset=32;names=set()
-  for _ in range(count):
-   command,length=struct.unpack_from('<II',b,offset)
-   if command==0x19:
-    nsections=struct.unpack_from('<I',b,offset+64)[0]
-    for j in range(nsections):
-     at=offset+72+j*80
-     if b[at:at+16].rstrip(b'\0')==b'__objc_classname':
-      size=struct.unpack_from('<Q',b,at+40)[0];start=struct.unpack_from('<I',b,at+48)[0]
-      names.update(x.decode() for x in b[start:start+size].split(b'\0') if x)
-   offset+=length
-  return names
+ from macho_classes import defined_objc_classes as class_names
  forbidden_classes={'DIMiniElement','DIMiniIdentifier','DIMiniIslandManager','DIMiniLayoutProvider','DIMiniNotificationView','DIMiniViewProvider','DIMiniRuntimeLeadingView','DIMiniRuntimeTrailingView','TOJBClass037','DILyricsDoubleScrollLabel'}
  binaries=[]
  for f in dylibs+prefs:
