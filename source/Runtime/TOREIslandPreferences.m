@@ -69,6 +69,7 @@ NSInteger TOREIslandStyle(void) {
 
 // 0x2474c..0x247dc. Reject out-of-range and NaN, rather than clamping.
 NSTimeInterval TOREIslandDisplayDuration(void) {
+    CFPreferencesAppSynchronize((__bridge CFStringRef)TOREIslandDomain);
     id value = TOREIslandCopyPreference(@"MiniIslandDisplayDuration");
     double duration = [value respondsToSelector:@selector(doubleValue)] ? [value doubleValue] : 4.5;
     return duration >= 1.0 && duration <= 30.0 ? duration : 4.5;

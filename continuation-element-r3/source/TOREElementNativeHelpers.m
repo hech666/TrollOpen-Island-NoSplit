@@ -39,6 +39,9 @@ UIImage *TOREElementResolveRequestIcon(id request, id controller) { // 0x1eecc
 
 @implementation NIIslandElement (TORENativeProvider)
 - (void)syncStaticContentProvider { // 0x22f80
+    id mini = [self miniContentProvider];
+    if (mini && [mini respondsToSelector:@selector(notificationView)] &&
+        [mini notificationView]) return;
     if (_miniNotificationViewController && [_miniNotificationViewController respondsToSelector:@selector(staticContentProvider)]) {
         id provider = [_miniNotificationViewController staticContentProvider];
         if (provider) [self setContentProvider:provider];

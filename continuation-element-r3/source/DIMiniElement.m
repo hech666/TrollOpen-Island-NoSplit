@@ -89,7 +89,14 @@
 - (void)setActivityHost:(id)host { _miniActivityHost = host; } // weak, 0x1f96c
 - (void)setAlertHost:(id)host { _miniAlertHost = host; } // weak, 0x1fa40
 - (id)contentProvider { return [self miniContentProvider]; } // 0x246f8
-- (id)ContentProvider { return _miniStaticContentProvider ?: [self miniContentProvider]; } // 0x24694
+- (id)ContentProvider {
+    id mini = [self miniContentProvider];
+    // When our own view exists, keep both provider spellings on the same
+    // owned provider. The native static provider remains an icon source only.
+    if (mini && [mini respondsToSelector:@selector(notificationView)] &&
+        [mini notificationView]) return mini;
+    return _miniStaticContentProvider ?: mini;
+} // 0x24694, standalone provider-route guard
 - (void)setContentProvider:(id)provider { _miniStaticContentProvider = provider; } // 0x246e4
 - (BOOL)canEnterResidentLayout { return [self isResident] && !_miniResidentLayoutManuallyExpanded; } // 0x21a80
 - (BOOL)diagnosticResidentLayoutManuallyExpanded { return _miniResidentLayoutManuallyExpanded; }

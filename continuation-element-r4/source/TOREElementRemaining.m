@@ -1,5 +1,6 @@
 #import "DIMiniElement.h"
 #import "TOREElementRemainingDependencies.h"
+#import "TOREIslandPreferences.h"
 #import <objc/message.h>
 #import <dispatch/dispatch.h>
 
@@ -13,9 +14,7 @@
 - (double)preferredAlertingDuration:(double)duration { // 0x24710 + helper 0x2474c
     (void)duration;
     if ([self isResident]) return 86400.0; // [0xffd50]
-    id value = TOREElementR4Original_030358(@"MiniIslandDisplayDuration");
-    double candidate = [value respondsToSelector:@selector(doubleValue)] ? [value doubleValue] : 4.5;
-    return candidate >= 1.0 && candidate <= 30.0 ? candidate : 4.5;
+    return TOREIslandDisplayDuration();
 }
 - (BOOL)preventsSwipeToHide { // 0x247dc..0x248a0
     NSString *scope = [self isResident] ? @"resident.state" : @"notification.state";

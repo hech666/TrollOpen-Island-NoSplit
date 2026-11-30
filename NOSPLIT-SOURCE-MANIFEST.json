@@ -91,7 +91,7 @@
     "source/Runtime/TOREIslandEventFilter.m": "5b52d396e1ae568aab3a6a71c38a912f3cc9e86fcc8cde4e101dcca12dc39486",
     "source/Runtime/TOREIslandEventTable.inc": "d0eb51b783e12a27e9ac2bdb8ffc7ec27e0f541acbc53db949a3c3cf9d98a7e9",
     "source/Runtime/TOREIslandPreferences.h": "4e809af8729c2b10ff44fa9f2ad9af792a089224a99cf553f11a51c00d6da348",
-    "source/Runtime/TOREIslandPreferences.m": "50adaa8dc86d908156ebe2d907a5b5d9e4d3f5f6f9f15e052314d8832361ce5a",
+    "source/Runtime/TOREIslandPreferences.m": "c101b201c36a930b42e1a82318c867e060b23c64fb949c0acea9d99130aeb7cd",
     "source/Runtime/TOREIslandSystemBodies.h": "933512db2561ff644af204866a344e3238ca6b0ad86d8fe559e17f5efe3dc117",
     "source/Runtime/TOREIslandSystemBodies.m": "ea1d648d29b795bd65718d564ee4af78e310b9a1cbdb6a9074e1431158a9da82",
     "source/Lyrics/TOJBRLyrics.h": "ffa282b40b4f79a3b5149b2c87b72ad5e756acecca85a54cf9a4a9534b0007d4",
@@ -115,12 +115,12 @@
     "continuation-provider-r3/source/DIMiniRuntimeViews.h": "70c5495071ddb2a2a20132cda966c706c10d3a4eea1aef9b8fe2b70826f58816",
     "continuation-provider-r3/source/DIMiniRuntimeViews.m": "83d8ee5450915fa9148d8cf38d0e4d8386759b3e5ce15ad03ab6bab542a1c54a",
     "continuation-element-r3/source/DIMiniElement.h": "77e526da05e345afd58e173f2081f944d4e18fa7dbb9421f464be8397c7bc9a1",
-    "continuation-element-r3/source/DIMiniElement.m": "b8a142ca05f480cf2e680dafbe115fdfb93d6abb8ff8ed8909ab7ffcd56b9515",
+    "continuation-element-r3/source/DIMiniElement.m": "cbf3393112351238689d61ebc0b2259bce82c40574dff81d0600d1006ea6f33a",
     "continuation-element-r3/source/TOREElementDefaultAction.m": "76e536406674319507eb91aaa404d6608befe53c8c20c4e5e1dce1d254a643d1",
     "continuation-element-r3/source/TOREElementInteraction.m": "39c509d36de9866e00854917659b6978a3e8ef988c3e4dbbd8c49ae36d09516c",
     "continuation-element-r3/source/TOREElementLayout.m": "56c953488d97d9b39c74bc07a8bf98de2d09a28f284a1f2e06dfc2bb5884afd5",
     "continuation-element-r3/source/TOREElementNativeHelpers.h": "f70e11ffa54409919469d40774c124125c644bf0057f3419a7c47fb99142aa68",
-    "continuation-element-r3/source/TOREElementNativeHelpers.m": "b419f2350fac6a2aa4c0b040152116ba8cca35c401dc6b45b9ada0a2daca000b",
+    "continuation-element-r3/source/TOREElementNativeHelpers.m": "8a79d2ee4f1de31b1646e7c5584032a5121bcae50493f19aa00678210d9f2762",
     "continuation-element-r3/source/TOREElementNativeLayout.m": "c39ba7d461149e9a216df25aae66b29dca28184f0531bb537be12d6e43df0d68",
     "continuation-element-r3/source/TOREElementOrdinaryLeaves.m": "94274c7dcc396f0c01746972a789437630371381910acdf1cfa9642d4903a605",
     "continuation-element-r3/source/TOREElementOriginalDependencies.h": "f751f23f85acdead3984430a538e92ed4ff75f733180c9f079fa5a1dfd136abf",
@@ -131,7 +131,7 @@
     "continuation-cleanup-r3/source/TOREIslandManagerCleanup.h": "e9babc290cb57f5d82a65778baeba1b2536eb2dcfdbd11765edfa42164ea494d",
     "continuation-cleanup-r3/source/TOREIslandManagerCleanup.m": "9e748567af82722e099b4daa2b92bb6299d8ba1e80118fdacf6674f3cfbc9656",
     "r3-integration/source/TOREIslandRecoveredBindings.m": "0eb8139e17d6b7405fa1fb359d8256b4dadd2a40497fb9577ad00b226602fddc",
-    "continuation-element-r4/source/TOREElementRemaining.m": "68036d473c7c89a1932e8f5214a126f50edb01caca918da92299d3686c5574bc",
+    "continuation-element-r4/source/TOREElementRemaining.m": "166b707abe5c2b2406891e903841965ef7f5972467d45f74c54046cd7cbd7a92",
     "continuation-element-r4/source/TOREElementRemainingDependencies.h": "494525091b1bffdec6cb3435e951dbc434f5ffc1ee0755ce8126431dbbd75e56",
     "continuation-cleanup-r4/source/TOREIslandManagerRemaining.h": "492dc2ecb776667a29eeb73aa7efaf30040496a9fee9d30026db12aabd5129cb",
     "continuation-cleanup-r4/source/TOREIslandManagerRemaining.m": "8e3f8b5eb5a09df3d62c72438f37268c3a1ae1cafa0f899a4e1cf54e089fd904",
@@ -215,7 +215,7 @@
     "README.md": "016672d5f89037c4621a1400accbfd0b89679189970e60b82a24381a695a25f8"
   },
   "verification_artifacts_sha256": {
-    "SOURCE-AUDIT.json": "46db517aece377f1405143b24a34c2a9763ca8eee71f48b435330ce6208b5da6"
+    "SOURCE-AUDIT.json": "4c639adcd4d5ca6d63303b19416f3d5abd5a667038e40112595e83718ad92ee4"
   },
   "package_identity": {
     "package_id": "com.local.trollopenisland.notificationisland",
